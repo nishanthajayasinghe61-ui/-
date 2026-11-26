@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>අ.පො.ස. උසස් පෙළ • බෞද්ධ ශිෂ්ටාචාරය (1 පාඩම) — Interactive MCQ Quiz</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Noto Sans Sinhala & Inter Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sinhala: ['"Noto Sans Sinhala"', '"Inter"', 'sans-serif'],
+            sans: ['"Noto Sans Sinhala"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FFFDF8',
+            warmIvory: '#FAF4E8',
+            saffron: '#D97706',
+            saffronLight: '#FEF3C7',
+            gold: '#B45309',
+            maroon: '#4A1510',
+            maroonDark: '#2C0A07',
+            charcoal: '#1F2937',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      background-color: #FFFDF8;
+      color: #1F2937;
+    }
+
+    /* Subtle lotus/dharma wheel inspired top border accent */
+    .dharma-top-bar {
+      background: linear-gradient(90deg, #4A1510 0%, #B45309 35%, #F59E0B 50%, #B45309 65%, #4A1510 100%);
+      height: 5px;
+      width: 100%;
+    }
+
+    .option-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(74, 21, 16, 0.12);
+    }
+
+    /* Custom scrollbar for question palette */
+    .palette-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .palette-scroll::-webkit-scrollbar-track {
+      background: #FAF4E8;
+      border-radius: 9999px;
+    }
+    .palette-scroll::-webkit-scrollbar-thumb {
+      background: #D97706;
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FFFDF8] text-[#1F2937] antialiased selection:bg-amber-200 selection:text-[#4A1510]">
+  <div class="dharma-top-bar"></div>
+
+  <!-- Top Navigation & Header -->
+  <header class="bg-[#FAF4E8] border-b border-amber-900/15 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Inline SVG Dharma Emblem -->
+        <div class="w-11 h-11 rounded-2xl bg-[#4A1510] text-amber-300 flex items-center justify-center shrink-0 shadow-inner border border-amber-400/40">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.64 5.64l4.24 4.24M14.12 14.12l4.24 4.24M18.36 5.64l-4.24 4.24M9.88 14.12l-4.24 4.24" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-bold tracking-wide text-[#9A3412]">අ.පො.ස. උසස් පෙළ • බෞද්ධ ශිෂ්ටාචාරය</p>
+          <h1 class="text-base sm:text-xl font-bold text-[#4A1510] truncate">
+            1 පාඩම: ප්‍රාග් බෞද්ධ හා බුද්ධ කාලීන භාරතීය පසුබිම (MCQ 100)
+          </h1>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+        <!-- Timer Display & Toggle -->
+        <div id="timer-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-[#4A1510] text-sm font-semibold">
+          <svg class="w-4 h-4 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span id="timer-text">00:00</span>
+        </div>
+
+        <button
+          id="toggle-timer-btn"
+          type="button"
+          onclick="toggleTimerMode()"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-amber-50 text-[#4A1510] border border-amber-900/20 shadow-xs transition cursor-pointer"
+          title="ටයිමරය සක්‍රීය හෝ අක්‍රීය කරන්න"
+        >
+          ⏱️ ටයිමරය: <span id="timer-status-label">ක්‍රියාත්මකයි</span>
+        </button>
+
+        <button
+          id="toggle-hints-btn"
+          type="button"
+          onclick="toggleGlobalHints()"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-amber-50 text-[#4A1510] border border-amber-900/20 shadow-xs transition cursor-pointer"
+          title="සියලු ප්‍රශ්න සඳහා ඉඟි පෙන්වීම සකසන්න"
+        >
+          💡 ඉඟි: <span id="hints-status-label">සක්‍රීයයි</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openSummaryModal()"
+          class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#4A1510] hover:bg-[#2C0A07] text-amber-100 shadow-xs transition cursor-pointer"
+        >
+          📊 ලකුණු සාරාංශය
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Filter & Stats Banner -->
+    <section class="bg-white rounded-2xl border border-amber-900/15 shadow-sm p-4 sm:p-5 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Category Filter & Mode Indicator -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+          <div class="flex-1 min-w-[220px]">
+            <label for="category-select" class="block text-xs font-bold text-[#7C2D12] mb-1">
+              පාඩම් කොටස / කාණ්ඩය තෝරන්න
+            </label>
+            <select
+              id="category-select"
+              onchange="handleCategoryChange(this.value)"
+              class="w-full rounded-xl border border-amber-900/25 bg-[#FFFDF8] px-3.5 py-2.5 text-sm font-medium text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer"
+            >
+              <option value="ALL">සියලුම ප්‍රශ්න (ප්‍රශ්න 1 – 100)</option>
+              <option value="VEDIC_UPANISHAD">වෛදික හා උපනිෂද් සම්ප්‍රදාය</option>
+              <option value="SHRAMANA">ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු</option>
+              <option value="CASTE_SOCIAL">කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය</option>
+              <option value="POLITICAL">සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු</option>
+              <option value="ECONOMIC_BUDDHISM">ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2 pt-0 sm:pt-5">
+            <button
+              id="retry-wrong-btn"
+              type="button"
+              onclick="startRetryWrongMode()"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              🔁 වැරදුණු ප්‍රශ්න පමණි (<span id="wrong-count-pill">0</span>)
+            </button>
+
+            <button
+              id="show-all-btn"
+              type="button"
+              onclick="resetToAllQuestions()"
+              class="hidden px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 hover:bg-amber-200 text-[#4A1510] border border-amber-300 transition cursor-pointer"
+            >
+              ↩️ සියලු ප්‍රශ්න වෙත
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Score & Progress Counters -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 text-center shrink-0">
+          <div class="rounded-xl bg-[#FAF4E8] border border-amber-900/15 px-3 py-2">
+            <div class="text-[11px] font-semibold text-[#7C2D12]">ලකුණු</div>
+            <div id="score-display" class="text-base sm:text-lg font-bold text-[#4A1510]">0 / 0</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2">
+            <div class="text-[11px] font-semibold text-emerald-800">නිවැරදි</div>
+            <div id="correct-display" class="text-base sm:text-lg font-bold text-emerald-700">0</div>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2">
+            <div class="text-[11px] font-semibold text-rose-800">වැරදි</div>
+            <div id="wrong-display" class="text-base sm:text-lg font-bold text-rose-700">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-[#4A1510] mb-1.5">
+          <span id="progress-label">පිළිතුරු සැපයූ ප්‍රශ්න: 0 / 100 (0%)</span>
+          <span id="active-filter-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#9A3412] font-bold">
+            සියලුම ප්‍රශ්න
+          </span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-[#FAF4E8] border border-amber-900/15 overflow-hidden">
+          <div
+            id="progress-bar-fill"
+            class="h-full bg-gradient-to-r from-[#B45309] via-[#D97706] to-amber-500 transition-all duration-300 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Workspace Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Active Question Card (8 cols) -->
+      <section class="lg:col-span-8 bg-white rounded-2xl border border-amber-900/15 shadow-sm p-5 sm:p-7">
+        <!-- Empty state (used when retrying wrong answers and none are wrong) -->
+        <div id="empty-state-box" class="hidden text-center py-12 px-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mb-3">
+            ✓
+          </div>
+          <h2 class="text-xl font-bold text-[#4A1510] mb-2">වැරදුණු ප්‍රශ්න කිසිවක් නොමැත!</h2>
+          <p class="text-sm text-gray-600 max-w-md mx-auto mb-5">
+            ඔබ තෝරාගත් කාණ්ඩයේ හෝ ප්‍රශ්නාවලියේ වැරදි පිළිතුරු සටහන් වී නොමැත. සියලුම ප්‍රශ්න වෙත ආපසු යා හැකිය.
+          </p>
+          <button
+            type="button"
+            onclick="resetToAllQuestions()"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-[#4A1510] hover:bg-[#2C0A07] text-amber-100 transition cursor-pointer"
+          >
+            සියලු ප්‍රශ්න පෙන්වන්න
+          </button>
+        </div>
+
+        <!-- Question Container -->
+        <div id="question-card-content" class="animate-fade-in">
+          <!-- Top Meta Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-amber-900/10">
+            <div class="flex items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-[#4A1510] text-amber-200 text-xs sm:text-sm font-bold">
+                ප්‍රශ්නය #1
+              </span>
+              <span id="q-category-badge" class="px-3 py-1 rounded-xl bg-amber-100 text-[#9A3412] text-xs font-bold">
+                වෛදික හා උපනිෂද් සම්ප්‍රදාය
+              </span>
+            </div>
+
+            <button
+              id="single-hint-btn"
+              type="button"
+              onclick="toggleCurrentQuestionHint()"
+              class="px-3 py-1 rounded-xl text-xs font-bold bg-[#FAF4E8] hover:bg-amber-100 text-[#7C2D12] border border-amber-900/20 transition cursor-pointer"
+            >
+              💡 ඉඟිය බලන්න
+            </button>
+          </div>
+
+          <!-- Optional Hint Box -->
+          <div id="hint-box" class="hidden mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-sm leading-relaxed">
+            <div class="font-bold text-amber-800 mb-0.5">💡 ඉඟිය:</div>
+            <p id="hint-text"></p>
+          </div>
+
+          <!-- Question Stem -->
+          <h2 id="q-stem" class="text-lg sm:text-xl font-bold text-[#1F2937] leading-relaxed mb-5">
+            ප්‍රශ්නය පූරණය වෙමින් පවතී...
+          </h2>
+
+          <!-- Answer Options -->
+          <div id="options-list" class="space-y-3 mb-6">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Instant Feedback & Sinhala Rationale -->
+          <div id="feedback-box" class="hidden rounded-2xl border p-4 sm:p-5 mb-6 animate-fade-in">
+            <div class="flex items-start gap-3">
+              <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-base shrink-0 mt-0.5"></div>
+              <div class="flex-1 min-w-0">
+                <div id="feedback-title" class="font-bold text-base mb-1"></div>
+                <p id="feedback-rationale" class="text-sm leading-relaxed text-gray-800"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation & Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-amber-900/10">
+            <button
+              id="prev-q-btn"
+              type="button"
+              onclick="navigateQuestion(-1)"
+              class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#FAF4E8] hover:bg-amber-100 text-[#4A1510] border border-amber-900/20 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              ← පෙර ප්‍රශ්නය
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                onclick="clearCurrentAnswer()"
+                class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition cursor-pointer"
+              >
+                පිළිතුර මකන්න
+              </button>
+
+              <button
+                id="next-q-btn"
+                type="button"
+                onclick="navigateQuestion(1)"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#4A1510] hover:bg-[#2C0A07] text-amber-100 shadow-xs transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                ඊළඟ ප්‍රශ්නය →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Question Navigator Palette & Quick Actions (4 cols) -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-amber-900/15 shadow-sm p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-[#4A1510]">ප්‍රශ්න මාලාව (Navigator)</h3>
+          <span id="palette-count-label" class="text-xs font-semibold text-[#7C2D12]">ප්‍රශ්න 100</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-xs text-gray-600 mb-3.5 pb-3 border-b border-amber-900/10">
+          <span class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span> නිවැරදි
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-rose-600 inline-block"></span> වැරදි
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-[#FAF4E8] border border-amber-900/30 inline-block"></span> පිළිතුරු නැත
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded ring-2 ring-amber-500 bg-amber-100 inline-block"></span> වත්මන්
+          </span>
+        </div>
+
+        <!-- Grid of Question Buttons -->
+        <div id="question-palette" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto palette-scroll p-1 mb-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Bottom Actions -->
+        <div class="space-y-2.5 pt-3 border-t border-amber-900/10">
+          <button
+            type="button"
+            onclick="openSummaryModal()"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition cursor-pointer"
+          >
+            ප්‍රතිඵල සහ සමාලෝචනය බලන්න
+          </button>
+
+          <button
+            type="button"
+            onclick="confirmResetAll()"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 transition cursor-pointer"
+          >
+            🔄 සියලු පිළිතුරු යළි සකසන්න
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#FAF4E8] border-t border-amber-900/15 py-4 px-4 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#4A1510]/80">
+      <span>අ.පො.ස. උසස් පෙළ • බෞද්ධ ශිෂ්ටාචාරය — පළමු පාඩම (MCQ 100)</span>
+      <span>ස්වයං අධ්‍යයන හා පුනරීක්ෂණ ප්‍රශ්නාවලිය</span>
+    </div>
+  </footer>
+
+  <!-- Summary / Result Modal -->
+  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full border border-amber-900/20 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="bg-[#4A1510] text-amber-100 px-6 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-amber-300 font-semibold">ප්‍රශ්නාවලි ප්‍රතිඵලය</p>
+          <h3 class="text-lg font-bold">ඔබගේ ලකුණු සාරාංශය</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeSummaryModal()"
+          class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold cursor-pointer"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-[#FAF4E8] border border-amber-900/15">
+            <div class="text-xs text-[#7C2D12] font-semibold">මුළු ප්‍රශ්න</div>
+            <div id="modal-total-q" class="text-xl font-bold text-[#4A1510] mt-0.5">100</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-xs text-amber-800 font-semibold">පිළිතුරු දුන්</div>
+            <div id="modal-answered-q" class="text-xl font-bold text-amber-900 mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs text-emerald-800 font-semibold">නිවැරදි</div>
+            <div id="modal-correct-q" class="text-xl font-bold text-emerald-700 mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="text-xs text-rose-800 font-semibold">වැරදි</div>
+            <div id="modal-wrong-q" class="text-xl font-bold text-rose-700 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#FAF4E8] border border-amber-900/15">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-bold text-[#4A1510]">සාර්ථකත්ව ප්‍රතිශතය</span>
+            <span id="modal-accuracy-pct" class="text-lg font-bold text-[#B45309]">0%</span>
+          </div>
+          <p id="modal-grade-message" class="text-sm text-gray-700 leading-relaxed">
+            ප්‍රශ්නවලට පිළිතුරු සපයා ඔබගේ දැනුම මැන බලන්න.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            onclick="closeSummaryModal(); startRetryWrongMode();"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 transition cursor-pointer"
+          >
+            🔁 වැරදුණු ප්‍රශ්න පුහුණු වන්න
+          </button>
+          <button
+            type="button"
+            onclick="closeSummaryModal()"
+            class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#4A1510] hover:bg-[#2C0A07] text-amber-100 transition cursor-pointer"
+          >
+            ඉදිරියට යන්න
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal (Custom non-alert dialog) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-amber-900/20 shadow-2xl p-6 animate-fade-in">
+      <h3 class="text-lg font-bold text-[#4A1510] mb-2">පිළිතුරු සියල්ල යළි සකසන්නද?</h3>
+      <p class="text-sm text-gray-600 leading-relaxed mb-5">
+        මෙමගින් ඔබ මෙතෙක් ලබා දුන් සියලුම පිළිතුරු සහ ලකුණු මැකී ගොස් ප්‍රශ්නාවලිය ආරම්භයේ සිට යළි සකස් වේ.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer"
+        >
+          අවලංගු කරන්න
+        </button>
+        <button
+          type="button"
+          onclick="executeResetAll()"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer"
+        >
+          ඔව්, යළි සකසන්න
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 100 Multiple-Choice Questions for G.C.E. A/L Buddhist Civilization - Lesson 1
+    // Categories: VEDIC_UPANISHAD, SHRAMANA, CASTE_SOCIAL, POLITICAL, ECONOMIC_BUDDHISM
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "ප්‍රාග් බෞද්ධ භාරතීය ආගමික ඉතිහාසයේ මුල්ම යුගය ලෙස සැලකෙන්නේ කුමන යුගයද?",
+        options: ["වෛදික යුගය", "මෞර්ය යුගය", "ගුප්ත යුගය", "කුෂාණ යුගය"],
+        correctIndex: 0,
+        hint: "වේද ග්‍රන්ථ ඇසුරින් ගොඩනැඟුණු පුරාණ භාරතීය යුගය සිහිපත් කරන්න.",
+        rationale: "භාරතීය ආගමික හා සංස්කෘතික ඉතිහාසයේ මුල්ම ප්‍රධාන යුගය වෛදික යුගයයි. මෞර්ය, ගුප්ත හා කුෂාණ යුග පසුකාලීන ඓතිහාසික යුග වේ."
+      },
+      {
+        id: 2,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "සෘග් වේද යුගයේ ආගමික ඇදහිලිවල ප්‍රධාන ලක්ෂණයක් වූයේ කුමක්ද?",
+        options: [
+          "රූප වන්දනාව පමණක් පැවතීම",
+          "ස්වභාව ධර්මයේ බලවේග දේවත්වයෙන් සලකා පිදීම",
+          "සංඝ සංවිධාන පිහිටුවීම",
+          "පුනරුත්පත්තිය සම්පූර්ණයෙන් ප්‍රතික්ෂේප කිරීම"
+        ],
+        correctIndex: 1,
+        hint: "හිරු, ගින්න, වැසි, සුළං වැනි ස්වාභාවික බලවේග දෙවියන් ලෙස සැලකීම මුල් වෛදික යුගයේ ලක්ෂණයකි.",
+        rationale: "සෘග් වේද යුගයේදී ස්වභාව ධර්මයේ විවිධ බලවේග පුද්ගලාරෝපණය කර දේවත්වයෙන් සලකා යාග හෝම හා ස්තෝත්‍ර මගින් පුදනු ලැබීය."
+      },
+      {
+        id: 3,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "පශ්චාත් වෛදික යුගයේදී යාග හෝමවල ස්වරූපයට සිදු වූ ප්‍රධාන වෙනස කුමක්ද?",
+        options: [
+          "යාග සම්පූර්ණයෙන් නතර වීම",
+          "සරල යාග වෙනුවට සංකීර්ණ, දීර්ඝ හා සත්ත්ව ඝාතන සහිත යාග බිහිවීම",
+          "ගෘහස්ථ පුද්ගලයන් පමණක් යාග කිරීම",
+          "මන්ත්‍ර භාවිතය අහෝසි වීම"
+        ],
+        correctIndex: 1,
+        hint: "පසුකාලීනව යාග චාරිත්‍ර පූජකයන් මත පදනම් වූ වියදම් අධික හා සත්ත්ව ඝාතන ඇතුළත් ඒවා බවට පත් විය.",
+        rationale: "පශ්චාත් වෛදික යුගයේදී සරල ගෘහස්ථ යාග වෙනුවට දීර්ඝ, සංකීර්ණ, වියදම් අධික සහ සත්ත්ව ඝාතන සහිත මහා යාග වර්ධනය විය."
+      },
+      {
+        id: 4,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "උපනිෂද් යුගයේ දාර්ශනික සංවාදවලදී බොහෝ විට අවධාරණය කෙරුණු මූලික සංකල්ප දෙක කුමක්ද?",
+        options: [
+          "සීල සහ සමාධි",
+          "බ්‍රහ්මන් සහ ආත්මන්",
+          "ධර්ම සහ අර්ථ",
+          "සමථ සහ විදර්ශනා"
+        ],
+        correctIndex: 1,
+        hint: "විශ්වීය පරම සත්‍යය සහ පුද්ගල ආත්මය අතර සම්බන්ධය උපනිෂද් චින්තනයේ කේන්ද්‍රීය විය.",
+        rationale: "උපනිෂද් දර්ශනයේ ප්‍රධාන සංකල්ප වූයේ විශ්වීය මූල තත්ත්වය වන 'බ්‍රහ්මන්' සහ පුද්ගල තුළ ඇතැයි සැලකුණු 'ආත්මන්' යන සංකල්ප දෙකයි."
+      },
+      {
+        id: 5,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "'වේදාන්ත' යන යෙදුමෙන් බොහෝ විට හැඳින්වෙන්නේ කුමන සාහිත්‍ය කොටසද?",
+        options: ["ජාතක කතා", "උපනිෂද්", "විනය පිටකය", "අභිධර්ම පිටකය"],
+        correctIndex: 1,
+        hint: "'වේද - අන්ත' යනු වේද සාහිත්‍යයේ අවසාන හෝ දාර්ශනික මුදුන යන අර්ථය දෙයි.",
+        rationale: "වෛදික සාහිත්‍යයේ අවසාන අදියර වන උපනිෂද් ග්‍රන්ථ සමූහය 'වේදාන්ත' (වේදයේ අවසානය/සාරය) ලෙස හැඳින්වේ."
+      },
+      {
+        id: 6,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "වෛදික සමාජයේ සඳහන් සිව්වණ (චාතුර්වර්ණ) ක්‍රමයට අයත් වර්ණ හතර මොනවාද?",
+        options: [
+          "බ්‍රාහ්මණ, ක්ෂත්‍රිය, වෛශ්‍ය, ශුද්‍ර",
+          "රාජ, සිටු, ගහපති, දාස",
+          "ශ්‍රමණ, බ්‍රාහ්මණ, පරිබ්‍රාජක, ගෘහස්ථ",
+          "සෝතාපන්න, සකෘදාගාමී, අනාගාමී, අර්හත්"
+        ],
+        correctIndex: 0,
+        hint: "පුරුෂ සූක්තයේ සඳහන් වන සමාජ වර්ගීකරණය සිහි කරන්න.",
+        rationale: "වෛදික සම්ප්‍රදායේ සිව්වණ ක්‍රමයට බ්‍රාහ්මණ, ක්ෂත්‍රිය, වෛශ්‍ය සහ ශුද්‍ර යන වර්ණ හතර ඇතුළත් වේ."
+      },
+      {
+        id: 7,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "සිව්වණ ක්‍රමයේදී අධ්‍යාපනය හැදෑරීමේ සහ වේද ඉගැන්වීමේ ප්‍රධාන වගකීම දැරූ වර්ණය කුමක්ද?",
+        options: ["ශුද්‍ර", "වෛශ්‍ය", "බ්‍රාහ්මණ", "චණ්ඩාල"],
+        correctIndex: 2,
+        hint: "යාග හෝම හා වේද අධ්‍යයනය/ඉගැන්වීම මූලික කාර්යය වූ පිරිස කවුද?",
+        rationale: "වේද අධ්‍යයනය, ඉගැන්වීම සහ යාග හෝම පැවැත්වීම බ්‍රාහ්මණ වර්ණයට හිමි ප්‍රධාන කාර්යයන් ලෙස සැලකුණි."
+      },
+      {
+        id: 8,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "බුද්ධ කාලීන භාරතයේ ක්ෂත්‍රිය වර්ණය හා බ්‍රාහ්මණ වර්ණය අතර පැවති සමාජ තත්ත්වය පිළිබඳ නිවැරදි ප්‍රකාශය කුමක්ද?",
+        options: [
+          "බ්‍රාහ්මණයන්ට කිසිදු සමාජ පිළිගැනීමක් නොතිබුණි",
+          "සමහර ප්‍රදේශවල ක්ෂත්‍රියයන් තමන් බ්‍රාහ්මණයන්ට වඩා උසස් යැයි සැලකූහ",
+          "ක්ෂත්‍රියයන්ට වෙළඳාම පමණක් අයත් විය",
+          "වර්ණ දෙක අතර කිසිදු වෙනසක් නොතිබුණි"
+        ],
+        correctIndex: 1,
+        hint: "බෞද්ධ සූත්‍රවල ඇතැම් තැන්වල ක්ෂත්‍රියයන් උසස් යැයි සැලකූ අවස්ථා දක්නට ලැබේ.",
+        rationale: "බුද්ධ කාලීන ඇතැම් ජනපදවල (විශේෂයෙන් ගණ සමූහාණ්ඩු හා රාජාණ්ඩු ඇතැම් තැන්වල) ක්ෂත්‍රියයන් දේශපාලන බලය නිසා තමන් බ්‍රාහ්මණයන්ට වඩා උසස් යැයි සැලකූහ."
+      },
+      {
+        id: 9,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "පුරාණ භාරතීය ආශ්‍රම ධර්ම ක්‍රමයට අනුව ශිෂ්‍ය අවධිය හැඳින්වෙන්නේ කුමන නමකින්ද?",
+        options: ["වානප්‍රස්ථ ආශ්‍රමය", "සන්‍යාස ආශ්‍රමය", "බ්‍රහ්මචර්ය ආශ්‍රමය", "ගෘහස්ථ ආශ්‍රමය"],
+        correctIndex: 2,
+        hint: "ගුරු නිවසේ සිට විද්‍යා හදාරන මුල්ම ජීවන අවධිය මෙයයි.",
+        rationale: "ආශ්‍රම ධර්ම හතරෙන් පළමුවැන්න වන 'බ්‍රහ්මචර්ය ආශ්‍රමය' ශිෂ්‍ය අවධිය හා අධ්‍යාපන කාලය නියෝජනය කරයි."
+      },
+      {
+        id: 10,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "ආශ්‍රම ධර්ම ක්‍රමය තුළ පවුල් ජීවිතය සහ සමාජ යුතුකම් ඉටු කිරීම ප්‍රධාන වශයෙන් අයත් වන්නේ කුමන අවධියටද?",
+        options: ["ගෘහස්ථ ආශ්‍රමය", "බ්‍රහ්මචර්ය ආශ්‍රමය", "වානප්‍රස්ථ ආශ්‍රමය", "සන්‍යාස ආශ්‍රමය"],
+        correctIndex: 0,
+        hint: "විවාහ වී පවුල් බර හා ආර්ථික/සමාජ වගකීම් දරන අවධිය සොයන්න.",
+        rationale: "දෙවන අවධිය වන 'ගෘහස්ථ ආශ්‍රමය' මගින් විවාහ ජීවිතය, පවුල් පෝෂණය සහ සමාජ/ආර්ථික යුතුකම් ඉටු කිරීම සිදු විය."
+      },
+      {
+        id: 11,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "බුද්ධ කාලීන භාරතයේ පැවති 'ශ්‍රමණ' සම්ප්‍රදායේ බිහිවීමට හේතු වූ ප්‍රධාන සාධකයක් වන්නේ කුමක්ද?",
+        options: [
+          "වෛදික බ්‍රාහ්මණ ආගමික සංකල්ප හා සමාජ අසමානතා පිළිබඳ විචාරාත්මක විමසුම",
+          "විදේශ ආක්‍රමණ පමණක් පැවතීම",
+          "ලේඛන කලාව නැති වීම",
+          "කෘෂිකර්මය සම්පූර්ණයෙන් බිඳ වැටීම"
+        ],
+        correctIndex: 0,
+        hint: "බාහිර යාග, කුල භේද හා සම්ප්‍රදායික විශ්වාස ප්‍රශ්න කිරීම ශ්‍රමණ ව්‍යාපාරයට මඟ පෑදීය.",
+        rationale: "පශ්චාත් වෛදික යුගයේ සත්ත්ව යාග, බ්‍රාහ්මණ ආධිපත්‍යය හා කුල භේදය පිළිබඳ ඇති වූ විචාරාත්මක චින්තනය ශ්‍රමණ සම්ප්‍රදායේ වර්ධනයට ප්‍රධාන හේතුවක් විය."
+      },
+      {
+        id: 12,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "බෞද්ධ සාහිත්‍යයේ සඳහන් 'ෂඩ් ශාස්තෘවරුන්' අතරට අයත් වන්නේ කවුද?",
+        options: ["පූර්ණ කාශ්‍යප", "මිලින්ද රජු", "නාගසේන හිමි", "අශෝක රජු"],
+        correctIndex: 0,
+        hint: "සාමඤ්ඤඵල සූත්‍රයේ සඳහන් සමකාලීන ශ්‍රමණ ශාස්තෘවරුන් හය දෙනාගෙන් එක් අයෙකු තෝරන්න.",
+        rationale: "පූර්ණ කාශ්‍යප යනු බුදුන් වහන්සේගේ සමකාලීන ෂඩ් ශාස්තෘවරුන්ගෙන් කෙනෙකි. මිලින්ද/නාගසේන හා අශෝක රජු පසුකාලීන චරිත වේ."
+      },
+      {
+        id: 13,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "පූර්ණ කාශ්‍යපගේ ඉගැන්වීමට අනුව ප්‍රධාන වශයෙන් ප්‍රතික්ෂේප කරනු ලැබුවේ කුමක්ද?",
+        options: [
+          "කුසලාකුසල කර්මවල විපාක (අකිරියවාදය)",
+          "සූර්යයාගේ පැවැත්ම",
+          "මිනිස් ශරීරයේ පැවැත්ම",
+          "ගංඟාවල පැවැත්ම"
+        ],
+        correctIndex: 0,
+        hint: "කිරියාවේ හෝ කුසලාකුසල කර්මවල පින-පව් විපාක නැතැයි පැවසූ මතය සොයන්න.",
+        rationale: "පූර්ණ කාශ්‍යප 'අකිරියවාදය' ඉදිරිපත් කරමින් පින්-පව් හෝ කුසලාකුසල කර්මවල විපාක ප්‍රතික්ෂේප කළේය."
+      },
+      {
+        id: 14,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "'නියතිවාදය' හෝ 'සංසාර සුද්ධිය' පිළිබඳ ඉගැන්වූ ශාස්තෘවරයා කවුද?",
+        options: ["මක්ඛලී ගෝසාල", "සංජය බෙල්ලට්ඨිපුත්ත", "අජිත කේසකම්බලී", "පකුධ කච්චායන"],
+        correctIndex: 0,
+        hint: "ආජීවක ගුරුකුලයේ ප්‍රධාන ශාස්තෘවරයා මෙම මතය දැරීය.",
+        rationale: "මක්ඛලී ගෝසාල (ආජීවක නායකයා) සියල්ල නියතයක් ලෙසත්, සංසාරයේ නියමිත කාලයක් සැරිසැරීමෙන් පසු ස්වයංව සුද්ධිය සිදු වන බවත් ඉගැන්වීය."
+      },
+      {
+        id: 15,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "මරණින් පසු පුද්ගල පැවැත්මක් නැතැයි පවසමින් භෞතිකවාදී උච්ඡේදවාදය ඉදිරිපත් කළ ශාස්තෘවරයා කවුද?",
+        options: ["නිගණ්ඨ නාථපුත්ත", "අජිත කේසකම්බලී", "පූර්ණ කාශ්‍යප", "මක්ඛලී ගෝසාල"],
+        correctIndex: 1,
+        hint: "කේසකම්බල (හිසකෙස් හැඳුම) පැළඳ සිටි භෞතිකවාදී ශාස්තෘවරයා කවුද?",
+        rationale: "අජිත කේසකම්බලී ශරීරය මහා භූත හතරෙන් සැදී ඇති බවත් මරණින් පසු කිසිදු පැවැත්මක් නැති බවත් පවසන උච්ඡේදවාදී මතයක් ඉදිරිපත් කළේය."
+      },
+      {
+        id: 16,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "නිගණ්ඨ නාථපුත්ත (වර්ධමාන මහාවීර) විසින් ප්‍රචලිත කරන ලද ආගමික සම්ප්‍රදාය කුමක්ද?",
+        options: ["ජෛන ධර්මය", "ආජීවක වාදය", "චාර්වාක වාදය", "සාංඛ්‍ය දර්ශනය"],
+        correctIndex: 0,
+        hint: "මහාවීර තීර්ථංකරතුමා සම්බන්ධ වන සම්ප්‍රදාය තෝරන්න.",
+        rationale: "නිගණ්ඨ නාථපුත්ත (වර්ධමාන මහාවීර) භාරතයේ ජෛන ධර්මය ප්‍රචලිත කළ ප්‍රධාන ශාස්තෘවරයා ලෙස ප්‍රකටය."
+      },
+      {
+        id: 17,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "සංජය බෙල්ලට්ඨිපුත්තගේ ඉගැන්වීම බෞද්ධ සාහිත්‍යයේ හඳුන්වනු ලබන්නේ කුමන නමකින්ද?",
+        options: ["අමරාවික්ඛේපවාදය", "සත්කායදෘෂ්ටිය", "ශාස්වතවාදය", "භවතණ්හාව"],
+        correctIndex: 0,
+        hint: "කිසිදු ස්ථිර පිළිතුරක් හෝ නිශ්චිත ස්ථාවරයක් නොදී ප්‍රශ්න මඟහැරීම මෙහි ලක්ෂණයකි.",
+        rationale: "සංජය බෙල්ලට්ඨිපුත්ත නිශ්චිත නිගමනවලට නොඑළඹ ලිස්සා යන ස්වභාවයේ මතයක් දැරූ බැවින් එය 'අමරාවික්ඛේපවාදය' ලෙස හැඳින්වේ."
+      },
+      {
+        id: 18,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ පැවති 'සොළොස් මහා ජනපද' යන්නෙන් අදහස් වන්නේ කුමක්ද?",
+        options: [
+          "බලවත් රාජ්‍ය දහසයක සමූහය",
+          "වේද ග්‍රන්ථ දහසය",
+          "ශ්‍රමණ ශාස්තෘවරුන් දහසය දෙනා",
+          "ප්‍රධාන වෙළඳ නගර දහසය"
+        ],
+        correctIndex: 0,
+        hint: "'සොළොස්' යනු දහසයයි; 'ජනපද' යනු දේශපාලනික ප්‍රදේශ/රාජ්‍ය වේ.",
+        rationale: "බුද්ධ කාලීන භාරතයේ දේශපාලනික සිතියමේ ප්‍රධාන රාජ්‍ය හා ජනපද දහසය 'සොළොස් මහා ජනපද' ලෙස හඳුන්වනු ලැබීය."
+      },
+      {
+        id: 19,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "සොළොස් මහා ජනපද අතරින් බලවත් රාජාණ්ඩුවක් ලෙස කැපී පෙනුණු 'මගධ' රාජ්‍යයේ අගනුවරක් වූයේ කුමන නගරයද?",
+        options: ["රජගහ (රාජගෘහ)", "තක්ෂිලා", "උජ්ජයින්", "මධුරා"],
+        correctIndex: 0,
+        hint: "බිම්බිසාර හා අජාසත්ත රජවරුන් සමඟ සම්බන්ධ ප්‍රධාන නගරය සොයන්න.",
+        rationale: "රජගහ (රාජගෘහ) මගධ රාජ්‍යයේ මුල් ප්‍රධාන අගනුවර වූ අතර පසුව පාටලීපුත්‍ර ද වැදගත් විය."
+      },
+      {
+        id: 20,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "පසේනදී කෝසල රජු පාලනය කළ 'කෝසල' ජනපදයේ ප්‍රධාන අගනුවර කුමක්ද?",
+        options: ["සැවත්නුවර (ශ්‍රාවස්තී)", "වෛශාලී", "කපිලවස්තු", "චම්පා"],
+        correctIndex: 0,
+        hint: "ජේතවනාරාමය පිහිටි ප්‍රසිද්ධ නගරය මෙයයි.",
+        rationale: "කෝසල රාජ්‍යයේ ප්‍රධාන අගනුවර සැවත්නුවර (ශ්‍රාවස්තී) වූ අතර පසේනදී කෝසල රජු එහි පාලකයා විය."
+      },
+      {
+        id: 21,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ පැවති 'ගණ සමූහාණ්ඩු' පාලන ක්‍රමයේ ප්‍රධාන ලක්ෂණයක් වන්නේ කුමක්ද?",
+        options: [
+          "පාලන තීරණ සාමූහික සභා රැස්වීම් හා සාකච්ඡා මගින් ගැනීම",
+          "පරම්පරාගත ඒකාධිපති රජෙකු පමණක් පාලනය කිරීම",
+          "නීති රීති කිසිවක් නොතිබීම",
+          "නගර පාලනය සම්පූර්ණයෙන් අහෝසි වීම"
+        ],
+        correctIndex: 0,
+        hint: "සාමූහිකත්වය, සභා රැස්වීම් සහ සාකච්ඡා මගින් තීරණ ගැනීම ගණ සමූහාණ්ඩුවල ප්‍රධාන ලක්ෂණයකි.",
+        rationale: "ගණ සමූහාණ්ඩුවල පාලන බලය තනි ඒකාධිපති රජෙකුට වඩා ප්‍රභූ සාමාජිකයන්ගේ සාමූහික සභා රැස්වීම් හා සාකච්ඡා මගින් ක්‍රියාත්මක විය."
+      },
+      {
+        id: 22,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "ශාක්‍ය සහ කෝලිය යන ගණ සමූහාණ්ඩු දෙක අතර ජල බෙදා ගැනීම සම්බන්ධයෙන් ගැටුමක් ඇති වූයේ කුමන ගංඟාව මුල් කරගෙනද?",
+        options: ["රෝහිණී ගංඟාව", "යමුනා ගංඟාව", "නර්මදා ගංඟාව", "සින්ධු ගංඟාව"],
+        correctIndex: 0,
+        hint: "කපිලවස්තු ශාක්‍යයන් හා කෝලියයන් අතර ගොවිබිම් ජලය සඳහා මතබේද ඇති කළ ගංඟාව මෙයයි.",
+        rationale: "ශාක්‍ය හා කෝලිය ගණ සමූහාණ්ඩු අතර කෘෂිකාර්මික ජල භාවිතය මුල් කරගෙන රෝහිණී ගංඟාව සම්බන්ධයෙන් ගැටුම්කාරී තත්ත්වයක් මතු විය."
+      },
+      {
+        id: 23,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "ලිච්ඡවි ගණ සමූහාණ්ඩුව ප්‍රධාන වශයෙන් කුමන සංගමයට අයත් වූවක්ද?",
+        options: ["වජ්ජි සංගමය", "මගධ රාජ්‍යය", "අවන්ති රාජ්‍යය", "ගාන්ධාර රාජ්‍යය"],
+        correctIndex: 0,
+        hint: "වෛශාලී කේන්ද්‍ර කරගත් ප්‍රබල සමූහාණ්ඩු සංගමය සොයන්න.",
+        rationale: "ලිච්ඡවි ගණ සමූහාණ්ඩුව වජ්ජි සංගමයේ ප්‍රමුඛතම හා බලවත්ම කොටසක් ලෙස ක්‍රියාත්මක විය."
+      },
+      {
+        id: 24,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ ආර්ථික පසුබිමේ සිදු වූ වැදගත් වෙනසක් වූයේ කුමක්ද?",
+        options: [
+          "යකඩ තාක්ෂණයේ ව්‍යාප්තියත් සමඟ කෘෂිකර්මය හා වෙළඳාම පුළුල් වීම",
+          "කෘෂිකර්මය සම්පූර්ණයෙන් නතර වීම",
+          "මුදල් භාවිතය අතුරුදන් වීම",
+          "වෙළඳ මාර්ග සියල්ල වැසී යාම"
+        ],
+        correctIndex: 0,
+        hint: "යකඩ ආයුධ, නගර වර්ධනය සහ වෙළඳාමේ ප්‍රසාරණය බුද්ධ කාලීන ආර්ථිකයේ කැපී පෙනෙන ලක්ෂණ වේ.",
+        rationale: "යකඩ තාක්ෂණයේ ව්‍යාප්තිය නිසා වනාන්තර එළිපෙහෙළි කර සරු භූමි වගා කිරීමත්, ශිල්පීය නිෂ්පාදන හා වෙළඳාම වර්ධනය වීමත් සිදු විය."
+      },
+      {
+        id: 25,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන ආර්ථිකයේ 'සිටු' (සෙට්ඨි) යනුවෙන් හැඳින්වුණේ කවුරුන්ද?",
+        options: [
+          "ධනවත් ව්‍යාපාරිකයන් හා මූල්‍යමය බලයක් තිබූ ප්‍රභූවරුන්",
+          "වනගත තාපසයන්",
+          "ගම් ප්‍රධානීන්ගේ සේවකයන්",
+          "රජ මාලිගයේ මුරකරුවන්"
+        ],
+        correctIndex: 0,
+        hint: "අනේපිඬු සිටුතුමා වැනි ධනවත් ව්‍යාපාරික/මූල්‍ය ප්‍රභූන් සිහිපත් කරන්න.",
+        rationale: "සිටු (සෙට්ඨි) යනු වෙළඳාම, මූල්‍ය කටයුතු හා සම්පත් හරහා විශාල ආර්ථික බලයක් දැරූ ධනවත් ප්‍රභූවරුන් හැඳින්වීමට යෙදුණු පදයකි."
+      },
+      {
+        id: 26,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ 'සෙණි' (ශ්‍රේණි) යන්නෙන් ප්‍රධාන වශයෙන් අදහස් කරන්නේ කුමක්ද?",
+        options: [
+          "එකම වෘත්තියක යෙදෙන ශිල්පීන්ගේ හෝ වෙළෙන්දන්ගේ සංවිධාන",
+          "යුද්ධ භට කණ්ඩායම්",
+          "වේද පාඨශාලා",
+          "ගංඟා අතු ගංඟා"
+        ],
+        correctIndex: 0,
+        hint: "වෘත්තීය/ශිල්පීය සංසද හෝ සංවිධාන මෙම නමින් හැඳින්වේ.",
+        rationale: "'සෙණි' (ශ්‍රේණි) යනු එකම ශිල්පයක හෝ වෙළඳ ක්ෂේත්‍රයක නියැළුණු පිරිස්වල වෘත්තීය හා ආර්ථික සංවිධාන වේ."
+      },
+      {
+        id: 27,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "ප්‍රාග් බෞද්ධ වෛදික යුගයේ සිට බුද්ධ කාලය දක්වා බ්‍රාහ්මණ සමාජය පිළිබඳ බෞද්ධ ආකල්පයේ විශේෂත්වය වන්නේ කුමක්ද?",
+        options: [
+          "උපතින් බ්‍රාහ්මණ වීම ප්‍රතික්ෂේප කර චරිතය හා ගුණධර්ම මත සැබෑ බ්‍රාහ්මණත්වය නිර්වචනය කිරීම",
+          "සියලු බ්‍රාහ්මණයන් හෙළා දැකීම",
+          "වේද පොත් පුළුස්සා දැමීම",
+          "යාග හෝම නැවත ප්‍රචලිත කිරීම"
+        ],
+        correctIndex: 0,
+        hint: "ධම්මපදයේ බ්‍රාහ්මණ වග්ගය වැනි ඉගැන්වීම් සිහිපත් කරන්න.",
+        rationale: "බුදු දහම උපතින් ලැබෙන වරප්‍රසාදවලට වඩා සීලය, ප්‍රඥාව හා කෙලෙස් නැසීම මත 'සැබෑ බ්‍රාහ්මණයා' කවුදැයි නැවත නිර්වචනය කළේය."
+      },
+      {
+        id: 28,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "බුදුරජාණන් වහන්සේ කුල ක්‍රමය විවේචනය කිරීමේදී ඉදිරිපත් කළ ජීව විද්‍යාත්මක හා සමාජීය තර්කයක් වන්නේ කුමක්ද?",
+        options: [
+          "මිනිසාගේ ශාරීරික අවයව හා ප්‍රජනන ක්‍රියාවලිය කුල අනුව වෙනස් නොවීම",
+          "එක් කුලයකට පමණක් දෑත් ඇති බව",
+          "වෙනත් කුලවල අයට කතා කිරීමට නොහැකි බව",
+          "සියලු දෙනා එකම රජෙකු යටතේ සිටිය යුතු බව"
+        ],
+        correctIndex: 0,
+        hint: "වාසෙට්ඨ සූත්‍රයේ මිනිසුන්ගේ ශාරීරික සමානතා පිළිබඳ විග්‍රහය සිහි කරන්න.",
+        rationale: "මිනිසාගේ ශාරීරික ලක්ෂණ, ඉන්ද්‍රියන් සහ ජීව විද්‍යාත්මක ස්වභාවය කුල අනුව වෙනස් නොවන බව පෙන්වා දෙමින් බුදු දහම උපත මත පදනම් වූ කුල උසස්-පහත් බව ප්‍රතික්ෂේප කළේය."
+      },
+      {
+        id: 29,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ වෙළඳ හා ගමනාගමන කටයුතුවලදී වැදගත් වූ ප්‍රධාන වෙළඳ මාර්ගයක් ලෙස සැලකෙන්නේ කුමක්ද?",
+        options: [
+          "උත්තරාපථ සහ දක්ෂිණාපථ වෙළඳ මාර්ග",
+          "සේද මාර්ගය පමණක්",
+          "හිමාලය කඳු මුදුන් මාර්ගය",
+          "මුහුදු මාර්ග පමණක්"
+        ],
+        correctIndex: 0,
+        hint: "උතුරු හා දකුණු දිශා ඔස්සේ විහිදුණු පුරාණ භාරතීය වෙළඳ මාර්ග දෙක සොයන්න.",
+        rationale: "උත්තරාපථ (උතුරු මාර්ගය) සහ දක්ෂිණාපථ (දකුණු මාර්ගය) බුද්ධ කාලීන භාරතයේ වෙළඳාම, සංස්කෘතික හුවමාරුව හා සංචරණය සඳහා ප්‍රධාන විය."
+      },
+      {
+        id: 30,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ සමාජ පසුබිම අධ්‍යයනය කිරීමේදී බෞද්ධ සාහිත්‍යය (ත්‍රිපිටකය) විශේෂ වැදගත්කමක් ගන්නේ ඇයි?",
+        options: [
+          "එකල සමාජ, ආගමික, ආර්ථික හා දේශපාලන තත්ත්වයන් පිළිබඳ විස්තරාත්මක සාක්ෂි සපයන බැවින්",
+          "එහි භූගෝලීය සිතියම් පමණක් ඇති බැවින්",
+          "එය පසුකාලීන රජවරුන්ගේ චරිතාපදානයක් වන බැවින්",
+          "එහි ගෘහ නිර්මාණ ශිල්පය පමණක් ඇති බැවින්"
+        ],
+        correctIndex: 0,
+        hint: "සූත්‍ර හා විනය පිටකවල එදිනෙදා සමාජ ජීවිතයේ විස්තර බහුලව හමු වේ.",
+        rationale: "ත්‍රිපිටක සාහිත්‍යයේ සූත්‍ර හා විනය කරුණුවල බුදුන් වහන්සේ වැඩ විසූ සමයේ රජවරුන්, සිටුවරුන්, ගොවීන්, ශ්‍රමණයන් හා නගර පිළිබඳ විශ්වාසනීය සමකාලීන තොරතුරු ඇතුළත් වේ."
+      },
+      {
+        id: 31,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "සෘග් වේදයේ දක්නට ලැබෙන 'ඉන්ද්‍ර' දෙවියා ප්‍රධාන වශයෙන් සම්බන්ධ වන්නේ කුමන ස්වාභාවික සිදුවීමකටද?",
+        options: ["වැසි, අකුණු සහ යුද්ධ ශක්තිය", "සාගර රළ", "ගිනිකඳු පිපිරීම්", "භූමිකම්පා"],
+        correctIndex: 0,
+        hint: "වජ්‍රායුධය දරන, වැසි වස්සවන දෙවියා ලෙස සෘග් වේදයේ ඉන්ද්‍ර ප්‍රකටය.",
+        rationale: "ඉන්ද්‍ර දෙවියා සෘග් වේදයේ වැඩිම සූත්‍ර සංඛ්‍යාවක් පුදනු ලැබූ දෙවියා වන අතර ඔහු වැසි, අකුණු හා යුද්ධ ජයග්‍රහණ සමඟ සම්බන්ධ විය."
+      },
+      {
+        id: 32,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "සෘග් වේදයේ 'අග්නි' දෙවියාට විශේෂ තැනක් හිමි වීමට හේතුව කුමක්ද?",
+        options: [
+          "යාග පූජා දෙවියන් වෙත ගෙන යන මාධ්‍යයක් ලෙස සැලකීම",
+          "වැසි ඇති කරන දෙවියා වීම",
+          "මරණයේ අධිපතියා වීම",
+          "පොළොවේ සම්පත් ආරක්ෂා කරන්නා වීම"
+        ],
+        correctIndex: 0,
+        hint: "ගිනි පූජාව හරහා පූජා ද්‍රව්‍ය දෙවියන් වෙත යැවෙන බව වෛදික විශ්වාසයයි.",
+        rationale: "අග්නි යනු යාග ගින්නේ දේවත්වය වන අතර, පූජා කරන ද්‍රව්‍ය දෙවියන් වෙත ගෙන යන පණිවුඩකරු/මාධ්‍යය ලෙස සැලකුණි."
+      },
+      {
+        id: 33,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "වෛදික සාහිත්‍යයේ 'ආරණ්‍යක' යනුවෙන් හැඳින්වෙන ග්‍රන්ථ කොටසේ විශේෂත්වය කුමක්ද?",
+        options: [
+          "වනගතව වෙසෙන තාපසයන් සඳහා රචනා වූ භාවනාමය හා දාර්ශනික අදහස් ඇතුළත් වීම",
+          "යුද්ධ උපක්‍රම පමණක් ඇතුළත් වීම",
+          "නාට්‍ය පිටපත් ඇතුළත් වීම",
+          "ගණිත සූත්‍ර පමණක් ඇතුළත් වීම"
+        ],
+        correctIndex: 0,
+        hint: "'අරණ්‍ය' යනු වනයයි; මෙය බ්‍රාහ්මණ හා උපනිෂද් අතර සංක්‍රාන්ති ග්‍රන්ථ කොටසකි.",
+        rationale: "ආරණ්‍යක ග්‍රන්ථ වනගතව වෙසෙන තාපසයන්ගේ භාවනා හා අභ්‍යන්තර අර්ථ විමසුම් සඳහා සැකසුණු අතර උපනිෂද් චින්තනයට මඟ පෑදීය."
+      },
+      {
+        id: 34,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "පශ්චාත් වෛදික යුගයේ රජවරුන් තම බලය හා කීර්තිය ප්‍රදර්ශනය කිරීමට පැවැත්වූ ප්‍රසිද්ධ යාගයක් වන්නේ කුමක්ද?",
+        options: ["අශ්වමේධ යාගය", "අෂ්ටාංගික යාගය", "චතුරාර්ය යාගය", "පංචශීල යාගය"],
+        correctIndex: 0,
+        hint: "රාජකීය අශ්වයෙකු මුදා හැරීම හා බල ප්‍රදර්ශනය සම්බන්ධ යාගය මෙයයි.",
+        rationale: "අශ්වමේධ යාගය රජවරුන්ගේ අධිපතිත්වය, බලය හා කීර්තිය ප්‍රකාශ කිරීම සඳහා පවත්වන ලද ප්‍රධාන රාජකීය යාගයකි."
+      },
+      {
+        id: 35,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "පුරාණ භාරතීය 'පුරුෂාර්ථ' සංකල්පයට අනුව මිනිස් ජීවිතයේ අභිමතාර්ථ හතරෙන් එකක් නොවන්නේ කුමක්ද?",
+        options: ["හිංසා", "ධර්ම", "අර්ථ", "මෝක්ෂ (සමඟ කාම)"],
+        correctIndex: 0,
+        hint: "ධර්ම, අර්ථ, කාම සහ මෝක්ෂ යනු සිව් පුරුෂාර්ථ වේ.",
+        rationale: "පුරාණ භාරතීය පුරුෂාර්ථ හතර වන්නේ ධර්ම, අර්ථ, කාම සහ මෝක්ෂ යන ඒවාය. 'හිංසා' ඊට අයත් නොවේ."
+      },
+      {
+        id: 36,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "බුද්ධ කාලීන භාරතයේ සමාජ ස්තරීකරණයේදී 'චණ්ඩාල' වැනි පිරිස් මුහුණ දුන් ප්‍රධාන සමාජ තත්ත්වය කුමක්ද?",
+        options: [
+          "නගරයෙන් පිටත වාසය කිරීමට සිදුවීම හා සමාජ කොන්වීම",
+          "රාජ සභාවේ ප්‍රධාන ඇමති ධුර දැරීම",
+          "වේද පූජක ධුර දැරීම",
+          "සිටු තනතුරු ලැබීම"
+        ],
+        correctIndex: 0,
+        hint: "සමාජයේ පහළම ස්ථරයේ සැලකුණු පිරිස්වලට පැනවුණු සීමා සිහිපත් කරන්න.",
+        rationale: "චණ්ඩාල වැනි පහත් යැයි සැලකුණු කණ්ඩායම්වලට නගරයෙන් බැහැරව වාසය කිරීමට හා දැඩි සමාජ කොන්වීම්වලට මුහුණ දීමට සිදු විය."
+      },
+      {
+        id: 37,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුදුරජාණන් වහන්සේගේ සංඝ සංවිධානය තුළ කුල භේදයට ලබා දුන් ස්ථාවරය කුමක්ද?",
+        options: [
+          "කුල භේදයෙන් තොරව සියලු දෙනාටම පැවිද්ද හා සමාන අවස්ථා ලබා දීම",
+          "බ්‍රාහ්මණයන්ට පමණක් පැවිද්ද ලබා දීම",
+          "ක්ෂත්‍රියයන්ට පමණක් පැවිද්ද ලබා දීම",
+          "සංඝ සභාවේ ආසන කුල අනුව වෙන් කිරීම"
+        ],
+        correctIndex: 0,
+        hint: "ගංඟාවට එක් වූ විවිධ ගංඟා එකම නමකින් හැඳින්වෙන්නා සේ සංඝ සමාජයේ සමානත්වය සිහි කරන්න.",
+        rationale: "බුදු සසුන තුළ පැවිද්ද හා උසස් ආධ්‍යාත්මික තත්ත්වයන් ලබා ගැනීමට කුල භේදය බාධාවක් නොවූ අතර සියලු දෙනාට සමාන අවස්ථා හිමි විය."
+      },
+      {
+        id: 38,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "පකුධ කච්චායන ශාස්තෘවරයාගේ මතයට අනුව මිනිස් පැවැත්ම සැකසී ඇත්තේ කුමකින්ද?",
+        options: [
+          "නොසෑදූ, නොමැවූ ස්ථිර මූලික ද්‍රව්‍ය (සප්ත කාය) සමූහයකින්",
+          "දෙවියන්ගේ කැමැත්තෙන් පමණක්",
+          "වාතයෙන් පමණක්",
+          "සිහිනවලින් පමණක්"
+        ],
+        correctIndex: 0,
+        hint: "පඨවි, ආපෝ, තේජෝ, වායෝ, සුඛ, දුක්ඛ හා ජීව යන සප්ත කාය සිහිපත් කරන්න.",
+        rationale: "පකුධ කච්චායන පැවැත්ම නොසෑදූ, වෙනස් නොවන මූලික ද්‍රව්‍ය හතකින් (සප්ත කාය) සෑදී ඇතැයි දැඩි ශාස්වතවාදී/භෞතික-මානසික මතයක් ඉදිරිපත් කළේය."
+      },
+      {
+        id: 39,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "බුද්ධ කාලීන භාරතයේ ශ්‍රමණ සම්ප්‍රදායේ පැවති විශේෂ ලක්ෂණයක් වන්නේ කුමක්ද?",
+        options: [
+          "සංවාද, විවාද හා ස්වාධීන චින්තනයට ඉඩකඩ තිබීම",
+          "සියලු දෙනා එකම මතයක් පමණක් දැරීම",
+          "මහජන රැස්වීම් තහනම් වීම",
+          "පොත්පත් කියවීම තහනම් වීම"
+        ],
+        correctIndex: 0,
+        hint: "කූටාගාර ශාලා හා විවෘත සංවාද මණ්ඩපවල විවිධ මත සාකච්ඡා විය.",
+        rationale: "ශ්‍රමණ සම්ප්‍රදාය තුළ විවිධ ගුරුකුල අතර නිදහස් සංවාද, දාර්ශනික විවාද හා ස්වාධීන මතවාද ගොඩනැඟීමට සජීවී පරිසරයක් පැවතුණි."
+      },
+      {
+        id: 40,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "සොළොස් මහා ජනපද අතරින් බටහිර භාරතයේ පිහිටි ප්‍රධාන රාජ්‍යයක් වූයේ කුමක්ද?",
+        options: ["අවන්ති", "අංග", "වජ්ජි", "මල්ල"],
+        correctIndex: 0,
+        hint: "උජ්ජයින් (උජ්ජේනී) අගනුවර කරගත් බටහිර/මධ්‍ය-බටහිර බලවත් රාජ්‍යය මෙයයි.",
+        rationale: "අවන්ති රාජ්‍යය බටහිර භාරතයේ පිහිටි ප්‍රබල මහා ජනපදයක් වූ අතර එහි පාලකයා ලෙස චණ්ඩ ප්‍රද්‍යෝත රජු ප්‍රකට විය."
+      },
+      {
+        id: 41,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන මගධ රාජ්‍යයේ බලය වර්ධනය වීමට හේතු වූ භූගෝලීය හා ආර්ථික සාධකයක් වන්නේ කුමක්ද?",
+        options: [
+          "සාරවත් භූමිය, යකඩ සම්පත් හා ගංඟා මාර්ග පහසුව",
+          "කාන්තාර පරිසරයක් පැවතීම",
+          "මුහුදු වරායක් නොමැති වීම",
+          "කෘෂිකර්මය නොතිබීම"
+        ],
+        correctIndex: 0,
+        hint: "ගංඟා තැනිතලාව, යකඩ නිධි හා ස්වාභාවික ආරක්ෂාව මගධයට වාසිදායක විය.",
+        rationale: "සාරවත් කෘෂි භූමිය, යකඩ සම්පත් (ආයුධ හා මෙවලම් සඳහා), ගංඟා ප්‍රවාහනය සහ කඳු වළලු සහිත ආරක්ෂිත පිහිටීම මගධයේ බලයට හේතු විය."
+      },
+      {
+        id: 42,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ 'ගණ සමූහාණ්ඩු' වලට සාපේක්ෂව 'රාජාණ්ඩු' වල පාලන ස්වභාවය වූයේ කුමක්ද?",
+        options: [
+          "ප්‍රධාන පාලන බලය රජු වටා කේන්ද්‍රගත වීම",
+          "සෑම පුරවැසියෙකුම සෑම දිනකම රජ වීම",
+          "පාලකයන් නොමැති වීම",
+          "විදේශ රටවලින් පාලනය වීම"
+        ],
+        correctIndex: 0,
+        hint: "රාජාණ්ඩුවකදී පාලන බලය හා තීරණ ගැනීමේ කේන්ද්‍රය රජු වේ.",
+        rationale: "රාජාණ්ඩුවලදී පාලන බලය, රාජ්‍ය ආදායම සහ සේනා සංවිධානය ප්‍රධාන වශයෙන් රජු සහ රාජකීය පරිපාලනය වටා කේන්ද්‍රගත විය."
+      },
+      {
+        id: 43,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුදුරජාණන් වහන්සේ වජ්ජි ගණ සමූහාණ්ඩුවේ සමගිය හා පැවැත්ම සඳහා අවශ්‍ය කරුණු ලෙස හැඳින්වූයේ කුමක්ද?",
+        options: ["සප්ත අපරිහානීය ධර්ම", "දස රාජ ධර්ම පමණක්", "සතර සංග්‍රහ වස්තු පමණක්", "නවග්‍රහ ශාන්ති"],
+        correctIndex: 0,
+        hint: "පිරිහීමට ඉඩ නොදී පවත්වාගෙන යන කරුණු හත (අපරිහානීය ධර්ම) සිහිපත් කරන්න.",
+        rationale: "වජ්ජීන් නිතර රැස්වීම, සමගියෙන් කටයුතු කිරීම, සම්ප්‍රදායන්ට ගරු කිරීම හා වැඩිහිටියන්ට සැලකීම වැනි 'සප්ත අපරිහානීය ධර්ම' පවත්නා තාක් ඔවුන් පිරිහීමට පත් නොවන බව වදාළ සේක."
+      },
+      {
+        id: 44,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ 'ගාමිණී' යන පදයෙන් ඇතැම් විට අදහස් කෙරුණේ කවුරුන්ද?",
+        options: ["ගම් ප්‍රධානියා හෝ ප්‍රජා නායකයා", "වෙළඳ නැව් හිමියා", "වේද ගුරුවරයා", "සංඝ තෙරුන් වහන්සේ"],
+        correctIndex: 0,
+        hint: "'ගාම' යනු ගමයි; ගමක ප්‍රධානියා හෝ නායකයා මෙයින් අදහස් විය හැකිය.",
+        rationale: "'ගාමිණී' යන පදය ග්‍රාමීය පරිපාලනයේ හෝ ප්‍රජා නායකත්වයේ සිටි ප්‍රධානියා හැඳින්වීමට භාවිත වූ යෙදුමකි."
+      },
+      {
+        id: 45,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ කාන්තාවගේ තත්ත්වය සම්බන්ධයෙන් පොදුවේ පිළිගත හැකි නිගමනය වන්නේ කුමක්ද?",
+        options: [
+          "කාලයත් සමඟ යාග හා සමාජ වරප්‍රසාදවලදී කාන්තාවට තිබූ නිදහස සීමා වීම",
+          "කාන්තාවන්ට සියලු රාජ්‍ය තනතුරු හිමි වීම",
+          "කාන්තාවන්ට අධ්‍යාපනය සම්පූර්ණයෙන් තහනම් වීම",
+          "කාන්තාවන් යුද්ධ මෙහෙයවීම"
+        ],
+        correctIndex: 0,
+        hint: "මුල් වෛදික යුගයට සාපේක්ෂව පශ්චාත් වෛදික යුගයේ සීමා වැඩි විය.",
+        rationale: "මුල් වෛදික යුගයේ සාපේක්ෂව යම් සහභාගීත්වයක් තිබුණද, පශ්චාත් වෛදික යුගයේදී කුල හා පුරුෂ මූලික නීති දැඩි වීමත් සමඟ කාන්තා වරප්‍රසාද සීමා විය."
+      },
+      {
+        id: 46,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "උපනිෂද් යුගයේ සඳහන් දාර්ශනික සංවාදවලට සහභාගී වූ ප්‍රසිද්ධ විද්වත් කාන්තාවක් වන්නේ කවුද?",
+        options: ["ගාර්ගී (හෝ මෛත්‍රෙයී)", "විශාඛා", "සුජාතා", "යශෝධරා"],
+        correctIndex: 0,
+        hint: "යාඥවල්ක ඍෂිවරයා සමඟ ගැඹුරු දාර්ශනික ප්‍රශ්න ඇසූ විද්වතිය සිහිපත් කරන්න.",
+        rationale: "ගාර්ගී සහ මෛත්‍රෙයී යනු බ්‍රිහදාරණ්‍යක උපනිෂද් ආදියේ හමුවන ගැඹුරු දාර්ශනික සංවාදවල නිරත වූ විද්වත් කාන්තාවන් දෙදෙනෙකි."
+      },
+      {
+        id: 47,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ ආර්ථික කටයුතුවලදී 'කහවණු' (කර්ෂාපණ) යන්නෙන් හැඳින්වුණේ කුමක්ද?",
+        options: ["වෙළඳාමේදී භාවිත වූ කාසි / මුදල් ඒකකයක්", "කෘෂිකාර්මික නගුලක්", "ධාන්‍ය මනින භාජනයක්", "රෙදි වියන යන්ත්‍රයක්"],
+        correctIndex: 0,
+        hint: "පුරාණ භාරතයේ මුදල් භාවිතය හා කාසි සම්බන්ධ පදයකි.",
+        rationale: "'කහවණු' (කර්ෂාපණ) යනු බුද්ධ කාලීන භාරතයේ වෙළඳාම හා ආර්ථික ගනුදෙනු සඳහා භාවිත වූ ප්‍රචලිත මුදල්/කාසි ඒකකයකි."
+      },
+      {
+        id: 48,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ 'ගහපති' (ගෘහපති) යන යෙදුම බොහෝ විට හැඳින්වූයේ කවුරුන්ද?",
+        options: [
+          "ඉඩම් හිමි හෝ ව්‍යාපාරික ආර්ථික බලයක් සහිත ගෘහ මූලිකයන්",
+          "සංචාරක භික්ෂූන්",
+          "රාජකීය අශ්වයන්",
+          "ගංඟා තොටුපළ මුරකරුවන්"
+        ],
+        correctIndex: 0,
+        hint: "ගොවිපළ, ඉඩම් හෝ වෙළඳ ව්‍යාපාර හිමි වැදගත් ආර්ථික පුරවැසියන් මෙයින් හැඳින්වේ.",
+        rationale: "'ගහපති' යනු කෘෂිකාර්මික ඉඩම්, ධනය හෝ ව්‍යාපාරික කටයුතු මගින් ස්වාධීන ආර්ථික බලයක් දැරූ ගෘහ මූලිකයන් හැඳින්වීමට යෙදුණු පදයකි."
+      },
+      {
+        id: 49,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ 'දේවානම්ප්‍රිය' හෝ 'දෙවියන්ට ප්‍රිය' යන සංකල්පය බෞද්ධ දෘෂ්ටියෙන් විවේචනයට ලක් වූයේ කෙසේද?",
+        options: [
+          "ප්‍රඥාව හා යථාර්ථාවබෝධය නොමැති මෝඩ පුද්ගලයන් උපහාසයට ලක් කිරීමට යොදා ගැනීමෙන්",
+          "දෙවියන්ට ප්‍රිය වීම උතුම්ම නිවන ලෙස සැලකීමෙන්",
+          "දෙවියන් සමඟ සෘජුව කතා කිරීමෙන්",
+          "දේවාල බිඳ දැමීමෙන්"
+        ],
+        correctIndex: 0,
+        hint: "බෞද්ධ සාහිත්‍යයේ ඇතැම් තැන්වල 'දේවානංපිය' යන්න මෝඩයා යන අර්ථයෙන් හාස්‍යයට ලක් කර ඇත.",
+        rationale: "බෞද්ධ සාහිත්‍යයේ ඇතැම් ස්ථානවල දෙවියන්ට ප්‍රිය යැයි කියාගන්නා අයගේ අඥානකම හෝ නොදැනුවත්කම විවේචනය කරමින් එම යෙදුම උපහාසාත්මකව භාවිත කර ඇත."
+      },
+      {
+        id: 50,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ ආගමික හා සමාජීය පසුබිම අවබෝධ කර ගැනීමෙන් බෞද්ධ ශිෂ්ටාචාරය හැදෑරීමට ලැබෙන ප්‍රධාන ප්‍රතිලාභය කුමක්ද?",
+        options: [
+          "බුදු දහමේ ඉගැන්වීම් සමාජ පසුබිමට සාපේක්ෂව ඇති වූ නව්‍යතාව හා අර්ථය වටහා ගැනීම",
+          "අතීත යුද්ධවල දින වකවානු පමණක් කටපාඩම් කිරීම",
+          "පැරණි භාෂා අමතක කිරීම",
+          "සමාජ සබඳතා නතර කිරීම"
+        ],
+        correctIndex: 0,
+        hint: "පසුබිම දැන ගැනීමෙන් බුදු දහමේ සමාජ-ආගමික විප්ලවීය අර්ථය වඩාත් පැහැදිලි වේ.",
+        rationale: "ප්‍රාග් බෞද්ධ හා බුද්ධ කාලීන පසුබිම අවබෝධ කර ගැනීමෙන් බුදුරජාණන් වහන්සේගේ ඉගැන්වීම් පැවති සමාජ/ආගමික රාමුව තුළ කෙතරම් නව්‍ය හා තාර්කික වූයේදැයි වටහා ගත හැකිය."
+      },
+      {
+        id: 51,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "සෘග් වේදය, යජුර් වේදය, සාම වේදය සහ අථර්ව වේදය යන වේද හතර අතුරින් වඩාත් පැරණිතම වේදය කුමක්ද?",
+        options: ["සෘග් වේදය", "යජුර් වේදය", "සාම වේදය", "අථර්ව වේදය"],
+        correctIndex: 0,
+        hint: "චතුර්වේදයේ පළමුවැන්න හා පැරණිතම සංහිතාව මෙයයි.",
+        rationale: "සෘග් වේදය වේද ග්‍රන්ථ හතර අතුරින් වඩාත් පැරණිතම ග්‍රන්ථය වන අතර එහි දේව ස්තෝත්‍ර (සූක්ත) රැසක් ඇතුළත් වේ."
+      },
+      {
+        id: 52,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "යාග විධි හා මන්ත්‍ර භාවිතය ප්‍රධාන වශයෙන් විස්තර කරන වේද ග්‍රන්ථය කුමක්ද?",
+        options: ["යජුර් වේදය", "සාම වේදය", "අථර්ව වේදය", "ධම්මපදය"],
+        correctIndex: 0,
+        hint: "'යජුස්' යනු යාග මන්ත්‍ර හා ක්‍රියා පිළිවෙළයි.",
+        rationale: "යජුර් වේදය ප්‍රධාන වශයෙන් යාග හෝම පැවැත්වීමේ ක්‍රියා පිළිවෙළ සහ යාග මන්ත්‍ර පිළිබඳ විස්තර සපයයි."
+      },
+      {
+        id: 53,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "මන්ත්‍ර, වශී, ආශිර්වාද හා සෞඛ්‍ය/රෝග නිවාරණ විශ්වාස බහුලව දක්නට ලැබෙන වේදය කුමක්ද?",
+        options: ["අථර්ව වේදය", "සෘග් වේදය", "සාම වේදය", "යජුර් වේදය"],
+        correctIndex: 0,
+        hint: "ජන විශ්වාස, ඖෂධ/රෝග සුව කිරීම් හා ආරක්ෂක මන්ත්‍ර මෙහි බහුලය.",
+        rationale: "අථර්ව වේදයේ එදිනෙදා ජීවිතය හා සම්බන්ධ මන්ත්‍ර, ආශිර්වාද, රෝග නිවාරණ හා විවිධ ලෞකික විශ්වාස රැසක් අන්තර්ගත වේ."
+      },
+      {
+        id: 54,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "සංගීතමය හා ගායනා ස්වරූපයෙන් යාගවලදී ගායනා කෙරුණු මන්ත්‍ර බහුල වේදය කුමක්ද?",
+        options: ["සාම වේදය", "අථර්ව වේදය", "සෘග් වේදය", "යජුර් වේදය"],
+        correctIndex: 0,
+        hint: "'සාමන්' යනු ගීතිකාව හෝ ගායනයයි.",
+        rationale: "සාම වේදය ප්‍රධාන වශයෙන් යාග අවස්ථාවලදී ස්වර සංගීතය සහිතව ගායනා කිරීමට සකස් වූ මන්ත්‍ර සමූහයකි."
+      },
+      {
+        id: 55,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "පුරාණ භාරතයේ 'බ්‍රාහ්මණ' ග්‍රන්ථවල ප්‍රධාන අන්තර්ගතය වූයේ කුමක්ද?",
+        options: [
+          "වේද යාගවල තේරුම, ක්‍රියා පිළිවෙළ සහ පූජක කාර්යයන් විස්තර කිරීම",
+          "නාවික ගමන් මාර්ග විස්තර කිරීම",
+          "ලෝහ පිරිපහදු කිරීමේ ක්‍රම",
+          "වෛද්‍ය ශල්‍යකර්ම"
+        ],
+        correctIndex: 0,
+        hint: "මේවා වේද සංහිතාවලින් පසු බිහි වූ යාග චාරිත්‍ර විවරණ ග්‍රන්ථ වේ.",
+        rationale: "'බ්‍රාහ්මණ' ග්‍රන්ථ මගින් වේද යාගවල පූජක චාරිත්‍ර, ක්‍රියා පිළිවෙළ සහ ඒවායේ සංකේතාත්මක අර්ථ විස්තර කරන ලදී."
+      },
+      {
+        id: 56,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "බුද්ධ කාලීන භාරතයේ පැවති 'බ්‍රාහ්මණ ග්‍රාම' (බ්‍රහ්මදෙය) යන්නෙන් අදහස් කෙරුණේ කුමක්ද?",
+        options: [
+          "රජවරුන් විසින් බ්‍රාහ්මණයන්ට පරිත්‍යාග කරන ලද ගම්වර හා ඉඩම්",
+          "කුඹල්කරුවන්ගේ ගම්",
+          "රජුගේ සිරගෙවල්",
+          "වෙළඳ වරායන්"
+        ],
+        correctIndex: 0,
+        hint: "රාජකීය පරිත්‍යාගයක් ලෙස බ්‍රාහ්මණයන්ට ලැබුණු ගම්භූමි මෙයින් අදහස් වේ.",
+        rationale: "බ්‍රහ්මදෙය හෙවත් බ්‍රාහ්මණ ග්‍රාම යනු රජවරුන් විසින් බ්‍රාහ්මණයන්ට පරිත්‍යාග කරන ලද ඉඩම් හා ගම්වර වේ."
+      },
+      {
+        id: 57,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුදුරජාණන් වහන්සේ කුලවාදය හා ජන්මය මත පදනම් වූ උසස්-පහත් බව ප්‍රතික්ෂේප කළේ කුමන පදනමක් මතද?",
+        options: [
+          "කර්මය හා ක්‍රියාව මත පුද්ගලයාගේ උසස්-පහත් බව තීරණය වන බව පෙන්වා දෙමින්",
+          "ධනය ඇති අය පමණක් උසස් බව පවසමින්",
+          "පැරණි වංශ නාම පමණක් සලකමින්",
+          "යාග කරන අය පමණක් උසස් බව පවසමින්"
+        ],
+        correctIndex: 0,
+        hint: "'න ජච්චා වසලෝ හෝති, න ජච්චා හෝති බ්‍රාහ්මණෝ' යන ඉගැන්වීම සිහිපත් කරන්න.",
+        rationale: "පුද්ගලයෙකු උසස් හෝ පහත් වන්නේ උපතින් නොව, ඔහුගේ ක්‍රියා, කර්ම හා චරිතය මත බව බුදුරජාණන් වහන්සේ පැහැදිලි කළ සේක."
+      },
+      {
+        id: 58,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "බුද්ධ කාලීන භාරතයේ ශ්‍රමණ සම්ප්‍රදායේ ආගමික හරයන් හා වෛදික බ්‍රාහ්මණ සම්ප්‍රදායේ ආගමික හරයන් අතර ප්‍රධාන වෙනසක් වූයේ කුමක්ද?",
+        options: [
+          "ශ්‍රමණ සම්ප්‍රදාය බාහිර යාගවලට වඩා ආධ්‍යාත්මික හික්මීම හා ස්වයං උත්සාහය අවධාරණය කිරීම",
+          "දෙවියන්ට සත්ත්වයන් පූජා කිරීම ප්‍රධාන වීම",
+          "වේද පොත් පමණක් කියවීම",
+          "සමාජ සම්බන්ධතා සම්පූර්ණයෙන් කපා හැරීම"
+        ],
+        correctIndex: 0,
+        hint: "බාහිර පූජා චාරිත්‍රවලට වඩා අභ්‍යන්තර හික්මීම හා අවබෝධය ශ්‍රමණ සම්ප්‍රදායේ වැදගත් විය.",
+        rationale: "බ්‍රාහ්මණ සම්ප්‍රදායේ යාග හෝම හා පූජක මැදිහත්වීම ප්‍රමුඛ වූ අතර, ශ්‍රමණ සම්ප්‍රදාය ස්වයං හික්මීම, තපස හා සත්‍ය සෙවීම අවධාරණය කළේය."
+      },
+      {
+        id: 59,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ පැවති 'වණිජ්ජා' (වෙළඳාම) ක්ෂේත්‍රයේ දියුණුවට හේතු වූ කරුණක් වන්නේ කුමක්ද?",
+        options: [
+          "නගර බිහිවීම, මාර්ග පද්ධති සහ කාසි භාවිතය",
+          "භාණ්ඩ හුවමාරුව පමණක් පැවතීම",
+          "ගමන් පහසුකම් නොමැති වීම",
+          "කෘෂිකර්මය නොතිබීම"
+        ],
+        correctIndex: 0,
+        hint: "නාගරික වෙළඳපොළවල්, ගමන් මාර්ග සහ මුදල් ඒකක වෙළඳාම පහසු කළේය.",
+        rationale: "නගර වර්ධනය, වෙළඳ මාර්ග ජාලය සහ කාසි මුදල් භාවිතය නිසා අභ්‍යන්තර හා දුර බැහැර වෙළඳාම (වණිජ්ජා) පුළුල් විය."
+      },
+      {
+        id: 60,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "සොළොස් මහා ජනපද අතරින් 'වත්ස' (වංස) ජනපදයේ ප්‍රධාන නගරයක් වූයේ කුමක්ද?",
+        options: ["කෞසාම්බි", "පාටලීපුත්‍ර", "කපිලවස්තු", "ලුම්බිණි"],
+        correctIndex: 0,
+        hint: "උදේන රජු සමඟ සම්බන්ධ ප්‍රධාන නගරය මෙයයි.",
+        rationale: "කෞසාම්බි (කොසඹෑ නුවර) වත්ස (වංස) ජනපදයේ ප්‍රධාන නගරය වූ අතර එහි පාලකයා ලෙස උදේන රජු ප්‍රකට විය."
+      },
+      {
+        id: 61,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන 'කාසි' (කාශී) ජනපදයේ ප්‍රධාන නගරය කුමක්ද?",
+        options: ["බරණැස (වාරාණසී)", "රාජගෘහ", "ශ්‍රාවස්තී", "තක්ෂිලා"],
+        correctIndex: 0,
+        hint: "සිදුහත් තවුසාණන් වහන්සේ පළමු ධර්ම දේශනාව පැවැත්වූ ඉසිපතනය පිහිටියේ මෙම නගරය අසලය.",
+        rationale: "බරණැස (වාරාණසී) කාසි ජනපදයේ ප්‍රධාන නගරය වූ අතර එය ආර්ථික හා ආගමික වශයෙන් ඉතා වැදගත් මධ්‍යස්ථානයක් විය."
+      },
+      {
+        id: 62,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "සොළොස් මහා ජනපද අතරින් 'අංග' ජනපදය පිහිටියේ ප්‍රධාන වශයෙන් කුමන දිශාවකද?",
+        options: ["මගධයට නැගෙනහිර දෙසින්", "හිමාලයට උතුරින්", "අරාබි මුහුදට බටහිරින්", "කන්‍යාකුමාරියට දකුණින්"],
+        correctIndex: 0,
+        hint: "චම්පා අගනුවර කරගත් අංග ජනපදය මගධයට නැගෙනහිරින් පිහිටා තිබුණි.",
+        rationale: "අංග ජනපදය මගධයට නැගෙනහිර දෙසින් පිහිටි අතර, පසුව එය මගධ රාජ්‍යයට ඈඳා ගන්නා ලදී."
+      },
+      {
+        id: 63,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ පැවති 'ගණ සමූහාණ්ඩු' වල සාමාජිකයන් බොහෝ විට හඳුන්වනු ලැබුවේ කුමන නමකින්ද?",
+        options: ["රාජා / ගණරාජා (පාලන සභාවේ ප්‍රභූ සාමාජිකයන්)", "දාසයන්", "ශුද්‍රයන්", "පරිබ්‍රාජකයන්"],
+        correctIndex: 0,
+        hint: "සමූහාණ්ඩුවේ සභාවට අයත් ප්‍රභූ සාමාජිකයන් මෙම නමින් හැඳින්විණි.",
+        rationale: "ගණ සමූහාණ්ඩුවල පාලන සභාවේ සාමාජිකයන් 'රාජා' හෝ 'ගණරාජා' ලෙස හඳුන්වනු ලැබූ අතර ඔවුන් සාමූහිකව පාලන තීරණ ගත්හ."
+      },
+      {
+        id: 64,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ දේශපාලන ඉතිහාසයේදී 'බිම්බිසාර' සහ 'අජාසත්ත' යන රජවරුන් සම්බන්ධ වන්නේ කුමන රාජ්‍යයටද?",
+        options: ["මගධ රාජ්‍යය", "කෝසල රාජ්‍යය", "අවන්ති රාජ්‍යය", "ගාන්ධාර රාජ්‍යය"],
+        correctIndex: 0,
+        hint: "හර්යංක රාජවංශයට අයත් මෙම රජවරු මගධයේ බලය වර්ධනය කළහ.",
+        rationale: "බිම්බිසාර රජු සහ ඔහුගේ පුත් අජාසත්ත රජු මගධ රාජ්‍යයේ ප්‍රබල පාලකයන් වූ අතර මගධය ප්‍රමුඛ බලවතා බවට පත් කළහ."
+      },
+      {
+        id: 65,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ 'දේවතා' හෝ 'දෙවියන්' පිළිබඳ විශ්වාසවලින් මිදී මිනිස් ප්‍රයත්නය හා හේතුඵල සම්බන්ධතාව අවධාරණය කිරීමේ වැදගත්කම කුමක්ද?",
+        options: [
+          "අභාග්‍යය හෝ සාර්ථකත්වය අද්භූත බලවේග මත නොව මිනිස් ක්‍රියා හා හේතු මත සිදු වන බව පෙනීම",
+          "සියලු උත්සාහයන් අත්හැරීම",
+          "දෙවියන්ට චෝදනා කිරීම",
+          "යාග වැඩි කිරීම"
+        ],
+        correctIndex: 0,
+        hint: "හේතුඵල දහම (පටිච්චසමුප්පාදය) හා ස්වයං වගකීම මිනිසා සවිබල ගන්වයි.",
+        rationale: "අද්භූත බලවේග හෝ දෛවය වෙනුවට හේතුඵල සම්බන්ධතාව හා මිනිස් ක්‍රියාකාරීත්වය වටහා ගැනීමෙන් තාර්කික හා වගකීම් සහගත ජීවන දැක්මක් ඇති වේ."
+      },
+      {
+        id: 66,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "බුද්ධ කාලීන භාරතයේ වෛදික බ්‍රාහ්මණ සමාජයේ 'ගෝත්‍ර' ක්‍රමය ප්‍රධාන වශයෙන් සම්බන්ධ වූයේ කුමකටද?",
+        options: [
+          "පරම්පරා, පූර්වජ සෘෂිවරුන් හා විවාහ/කුල සම්බන්ධතා හඳුනා ගැනීමට",
+          "ගොවිපළවල් බෙදා ගැනීමට",
+          "රජුගේ යුද සේනාවට",
+          "වෙළඳ භාණ්ඩ මිල කිරීමට"
+        ],
+        correctIndex: 0,
+        hint: "භාරද්වාජ, කාශ්‍යප, වාසිෂ්ඨ වැනි පූර්වජ ඍෂි පරම්පරා ගෝත්‍ර සමඟ බැඳී පවතී.",
+        rationale: "ගෝත්‍ර ක්‍රමය මගින් පරම්පරාගත මුතුන්මිත්තන්/ඍෂිවරුන් සිහිපත් කිරීම සහ විවාහ හා සමාජ සම්බන්ධතා නියාමනය කිරීම සිදු විය."
+      },
+      {
+        id: 67,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "බුද්ධ කාලීන භාරතයේ 'පරිබ්‍රාජක' යනුවෙන් හැඳින්වුණේ කවුරුන්ද?",
+        options: [
+          "සත්‍යය හෝ දාර්ශනික මත සොයමින් රට පුරා සැරිසරන සංචාරක තාපසයන් හෝ ශ්‍රමණයන්",
+          "රාජකීය ලේඛකයන්",
+          "ගම්මානවල මුරකරුවන්",
+          "මුදල් අයකරන්නන්"
+        ],
+        correctIndex: 0,
+        hint: "'පරි - බ්‍රජ' යනු සැරිසරන්නා යන්නයි; එක් තැනක නොරැඳී දර්ශන සොයන පිරිස මෙයින් හැඳින්වේ.",
+        rationale: "පරිබ්‍රාජකයන් යනු ගිහි ජීවිතය හැර දමා දාර්ශනික සත්‍යය සොයමින් හා සංවාදවල යෙදෙමින් ජනපද පුරා සැරිසැරූ සංචාරක ශ්‍රමණ/තාපස කොටසකි."
+      },
+      {
+        id: 68,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ යාග හෝමවලදී 'පුරෝහිත' යනුවෙන් හැඳින්වුණේ කවුරුන්ද?",
+        options: [
+          "රජුගේ හා රාජ්‍යයේ ආගමික/යාග කටයුතු මෙහෙයවූ ප්‍රධාන බ්‍රාහ්මණ උපදේශකයා",
+          "සේනාපතිවරයා",
+          "ගොවි නායකයා",
+          "වෛද්‍යවරයා"
+        ],
+        correctIndex: 0,
+        hint: "රාජ සභාවේ ඉදිරියෙන් සිට යාග හෝම හා ආගමික උපදෙස් දුන් බ්‍රාහ්මණයා මෙයයි.",
+        rationale: "පුරෝහිත යනු රජුට ආගමික, යාග හෝම හා රාජ්‍ය උපදෙස් සැපයූ ප්‍රධාන බ්‍රාහ්මණ නිලධාරියා/උපදේශකයා වේ."
+      },
+      {
+        id: 69,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ කෘෂිකර්මය දියුණු වීම නිසා ඇති වූ සමාජ-ආර්ථික ප්‍රතිඵලයක් වන්නේ කුමක්ද?",
+        options: [
+          "ආහාර අතිරික්තයක් ඇති වී ජනගහනය හා වෙළඳාම පුළුල් වීම",
+          "නගර සියල්ල පාළු වීම",
+          "වෙළඳාම සම්පූර්ණයෙන් නතර වීම",
+          "කාසි භාවිතය අවසන් වීම"
+        ],
+        correctIndex: 0,
+        hint: "අතිරික්ත නිෂ්පාදනය වෙළඳාමට හා නාගරික ජනගහන පෝෂණයට මූලික වේ.",
+        rationale: "කෘෂිකාර්මික නිෂ්පාදනය ඉහළ යාමෙන් ඇති වූ ආහාර අතිරික්තය නගර වර්ධනයට, ශිල්පීය ක්ෂේත්‍රවලට හා වෙළඳාමේ ප්‍රසාරණයට ශක්තියක් විය."
+      },
+      {
+        id: 70,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුදුරජාණන් වහන්සේ ගව සම්පත පිළිබඳව දැක්වූ ආර්ථික හා සදාචාරාත්මක දැක්ම කුමක්ද?",
+        options: [
+          "ගවයන් මිතුරන් ලෙස සලකා රැක බලා ගැනීමෙන් සෞඛ්‍යය, ශක්තිය හා සැපය ලැබෙන බව",
+          "ගවයන් යාග සඳහා ඝාතනය කළ යුතු බව",
+          "ගවයන් කැලෑවට මුදා හැරිය යුතු බව",
+          "ගවයන්ගෙන් කිසිදු ප්‍රයෝජනයක් නැති බව"
+        ],
+        correctIndex: 0,
+        hint: "'ගාවෝ මිත්තා' (ගවයෝ මිතුරෝය) යන සූත්‍ර ඉගැන්වීම සිහිපත් කරන්න.",
+        rationale: "බුදුරජාණන් වහන්සේ ගවයන් කෘෂිකර්මයට හා ජන සැපයට මහත් සේවයක් කරන 'මිතුරන්' ලෙස සලකා ආරක්ෂා කළ යුතු බව වදාළ සේක."
+      },
+      {
+        id: 71,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "ප්‍රාග් බෞද්ධ භාරතයේ සිට බුද්ධ කාලය දක්වා සිදු වූ ආගමික පරිවර්තනයේදී 'බුද්ධ ධර්මය' සුවිශේෂී වන්නේ ඇයි?",
+        options: [
+          "අන්ධ භක්තිය හෝ අන්තවාදී තපස වෙනුවට මධ්‍යම ප්‍රතිපදාව හා ප්‍රඥාව මත පදනම් වීමෙන්",
+          "දැඩි ශාරීරික පීඩා දීම අනිවාර්ය කිරීමෙන්",
+          "වේද යාග පමණක් පැවැත්වීමෙන්",
+          "එක් කුලයකට පමණක් සීමා වීමෙන්"
+        ],
+        correctIndex: 0,
+        hint: "කාමසුඛල්ලිකානුයෝගය හා අත්තකිලමථානුයෝගය යන අන්ත දෙකෙන් මිදුණු මැදුම් පිළිවෙත සිහි කරන්න.",
+        rationale: "බුදු දහම අන්තවාදී ආගමික පිළිවෙත් හා අන්ධ විශ්වාස වෙනුවට මධ්‍යම ප්‍රතිපදාව, සදාචාරය, සමාධිය හා ප්‍රඥාව මත පදනම් වූ ප්‍රායෝගික මඟක් පෙන්වා දුන්නේය."
+      },
+      {
+        id: 72,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ 'මල්ල' ජනපදයට අයත් ප්‍රධාන නගර දෙකක් ලෙස සැලකෙන්නේ කුමන නගරද?",
+        options: ["කුසිනාරා සහ පාවා", "රාජගහ සහ පාටලීපුත්‍ර", "උජ්ජයින් සහ මහිෂ්මතී", "තක්ෂිලා සහ පුෂ්කලාවතී"],
+        correctIndex: 0,
+        hint: "බුදුරජාණන් වහන්සේගේ පිරිනිවන් මංචකය හා සම්බන්ධ නගර සිහිපත් කරන්න.",
+        rationale: "කුසිනාරා සහ පාවා යන නගර දෙක මල්ල ජනපදයේ ප්‍රධාන මධ්‍යස්ථාන ලෙස බෞද්ධ සාහිත්‍යයේ සඳහන් වේ."
+      },
+      {
+        id: 73,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ 'ශ්‍රමණ' සහ 'බ්‍රාහ්මණ' යන පද දෙක එක්ව ගත් කල ඉන් හඟවන්නේ කුමක්ද?",
+        options: [
+          "පුරාණ භාරතයේ ආගමික හා දාර්ශනික ක්ෂේත්‍රයේ නියුතු ප්‍රධාන සම්ප්‍රදායන් දෙක",
+          "ගොවීන් හා කම්කරුවන් දෙපිරිස",
+          "රජවරුන් හා සිටුවරුන් දෙපිරිස",
+          "ගංඟා දෙකක්"
+        ],
+        correctIndex: 0,
+        hint: "'සමණබ්‍රාහ්මණ' යන්නෙන් එකල ආගමික/දාර්ශනික ශාස්තෘවරුන් හා ගුරුකුල හැඳින්වේ.",
+        rationale: "'ශ්‍රමණ' සහ 'බ්‍රාහ්මණ' යන යුගල පදය බුද්ධ කාලීන භාරතයේ පැවති සම්ප්‍රදායික වෛදික බ්‍රාහ්මණ හා විකල්ප ශ්‍රමණ යන ආගමික/දාර්ශනික සම්ප්‍රදායන් දෙක නියෝජනය කරයි."
+      },
+      {
+        id: 74,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ ආර්ථික කටයුතුවලදී 'සාර්ථවාහ' (කරවන් නායකයා) යනුවෙන් හැඳින්වුණේ කවුරුන්ද?",
+        options: ["වෙළඳ කණ්ඩායම් හෝ ගැල් පෙළ මෙහෙයවූ නායකයා", "වේද පූජකයා", "රාජ්‍ය සභාපතිවරයා", "සංඝ ස්ථවිරයන් වහන්සේ"],
+        correctIndex: 0,
+        hint: "'සාර්ථ' යනු වෙළඳ ගැල් පෙළ හෝ වෙළඳ කණ්ඩායමයි.",
+        rationale: "සාර්ථවාහ යනු දුර බැහැර වෙළඳ ගමන්වලදී වෙළඳ කණ්ඩායම්, ගැල් පෙළ සහ ආරක්ෂාව/මාර්ග කටයුතු මෙහෙයවූ ප්‍රධාන නායකයා වේ."
+      },
+      {
+        id: 75,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ 'වරුණ' දෙවියා ප්‍රධාන වශයෙන් සම්බන්ධ වූයේ කුමන සංකල්පයකටද?",
+        options: [
+          "විශ්ව පිළිවෙළ, සදාචාරාත්මක නීතිය (ඍත) සහ ජල/ආකාශ බලවේග",
+          "යුද්ධ ජයග්‍රහණ පමණක්",
+          "ගිනි පූජා පමණක්",
+          "කුඹල් කර්මාන්තය"
+        ],
+        correctIndex: 0,
+        hint: "විශ්වයේ සදාචාරාත්මක නීතිය ('ඍත') ආරක්ෂා කරන දෙවියෙකු ලෙස වරුණ සැලකුණි.",
+        rationale: "වරුණ දෙවියා විශ්වයේ ස්වාභාවික හා සදාචාරාත්මක පිළිවෙළ වන 'ඍත' (Rta) සමඟ සමීපව සම්බන්ධ වූ ප්‍රධාන වෛදික දෙවියෙකි."
+      },
+      {
+        id: 76,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "බුද්ධ කාලීන භාරතයේ සමාජ පසුබිමේදී 'දාස' සහ 'කම්මකාර' යන පිරිස් බොහෝ විට නිරත වූයේ කුමන කාර්යයන්හිද?",
+        options: [
+          "කෘෂිකාර්මික, ගෘහස්ථ හා කායික ශ්‍රම කටයුතුවල",
+          "රාජකීය අධිකරණ විනිශ්චයන්හි",
+          "වේද පොත් සම්පාදනයේ",
+          "විදේශ තානාපති සේවයේ"
+        ],
+        correctIndex: 0,
+        hint: "ගොවිබිම් හා ගෘහස්ථ ශ්‍රමය සැපයූ කම්කරු පිරිස් මෙයින් හැඳින්වේ.",
+        rationale: "දාස සහ කම්මකාර පිරිස් ප්‍රධාන වශයෙන් කෘෂිකාර්මික ශ්‍රමය, ගෘහස්ථ සේවා සහ විවිධ කායික ශ්‍රම කටයුතුවල නිරත වූහ."
+      },
+      {
+        id: 77,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "බුද්ධ කාලීන භාරතයේ ආගමික විවිධත්වය පිළිබඳව සඳහන් කරන 'බ්‍රහ්මජාල සූත්‍රය' මගින් ප්‍රධාන වශයෙන් පෙන්වා දෙන්නේ කුමක්ද?",
+        options: [
+          "අතීතය හා අනාගතය පිළිබඳ විවිධ දෘෂ්ටි (දිට්ඨි 62ක්) පැවති බව",
+          "එකම එක දෘෂ්ටියක් පමණක් පැවති බව",
+          "ආගමික ඇදහිලි කිසිවක් නොතිබූ බව",
+          "රජවරුන් ආගම් අදහන ලද බව පමණි"
+        ],
+        correctIndex: 0,
+        hint: "දීඝ නිකායේ බ්‍රහ්මජාල සූත්‍රය දෘෂ්ටි ජාලයක් පිළිබඳ විස්තර කරයි.",
+        rationale: "බ්‍රහ්මජාල සූත්‍රය මගින් බුද්ධ කාලීන භාරතයේ පැවති විවිධ ශාස්වතවාදී හා උච්ඡේදවාදී දාර්ශනික දෘෂ්ටි 62ක් පිළිබඳ පුළුල් විග්‍රහයක් ඉදිරිපත් කරයි."
+      },
+      {
+        id: 78,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ සිට බුද්ධ කාලය දක්වා ගමන් කරන විට 'සමාජ සංචලතාව' සම්බන්ධයෙන් පෙනෙන ලක්ෂණයක් වන්නේ කුමක්ද?",
+        options: [
+          "කුලය උපතින් තීරණය වුවත් වෙළඳාම හා වෘත්තීන් හරහා ආර්ථික තත්ත්වයේ වෙනස්කම් ඇති වීම",
+          "කිසිවෙකුගේ ආර්ථික තත්ත්වය වෙනස් නොවීම",
+          "සියලු දෙනා එකම ආදායමක් ලැබීම",
+          "වෙළඳාම තහනම් වීම"
+        ],
+        correctIndex: 0,
+        hint: "වෙළඳාමෙන් හා ශිල්පයෙන් ධනය උපයා ගත් පිරිස් ආර්ථිකව ඉහළ ගියහ.",
+        rationale: "උපත් කුලය සමාජයේ පැවතියද, නාගරික ආර්ථිකය හා වෙළඳාම හරහා විවිධ පිරිස්වලට ධනය හා ආර්ථික බලය රැස් කර ගැනීමේ අවස්ථා වර්ධනය විය."
+      },
+      {
+        id: 79,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුදුරජාණන් වහන්සේ බ්‍රාහ්මණ සමාජයේ ඇතැම් සිරිත් විවේචනය කළද, යහපත් ගුණධර්ම හා චරිතය අගය කළ බවට නිදසුනක් වන්නේ කුමක්ද?",
+        options: [
+          "සීලවන්ත, ධ්‍යානලාභී හා සත්‍යවාදී බ්‍රාහ්මණයන්ට ගෞරව කිරීම හා පැසසීම",
+          "සියලු බ්‍රාහ්මණයන්ට සතුරුකම් කිරීම",
+          "යාග පොත් විකිණීම",
+          "බ්‍රාහ්මණ ගම්වලට නොයාම"
+        ],
+        correctIndex: 0,
+        hint: "බුදු දහම පුද්ගලයාගේ කුලයට වඩා ගුණය හා සීලය අගය කරයි.",
+        rationale: "බුදුරජාණන් වහන්සේ අධර්මවාදී හෝ කුල මානයෙන් මත් වූ සිරිත් විවේචනය කළද, සිල්වත්, ධ්‍යානලාභී හා සත්‍යවාදී බ්‍රාහ්මණයන්ගේ ගුණය අගය කළ සේක."
+      },
+      {
+        id: 80,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ සොළොස් මහා ජනපද අතරින් 'ගාන්ධාර' ජනපදය පිහිටි ප්‍රදේශය කුමක්ද?",
+        options: [
+          "වයඹදිග භාරතය (වත්මන් පකිස්ථාන/ඇෆ්ගනිස්ථාන ආසන්න ප්‍රදේශ)",
+          "ශ්‍රී ලංකාව",
+          "බෙංගාල බොක්ක ආශ්‍රිතව",
+          "දකුණු ඉන්දියාවේ කෙළවර"
+        ],
+        correctIndex: 0,
+        hint: "තක්ෂිලා අධ්‍යාපන මධ්‍යස්ථානය ආශ්‍රිත වයඹදිග කලාපය සිහිපත් කරන්න.",
+        rationale: "ගාන්ධාර ජනපදය වයඹදිග භාරතයේ (වත්මන් පකිස්ථානය හා නැගෙනහිර ඇෆ්ගනිස්ථානය ආශ්‍රිතව) පිහිටි වැදගත් මහා ජනපදයක් විය."
+      },
+      {
+        id: 81,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ සිට බුද්ධ කාලය දක්වා ගොඩනැඟුණු 'නාගරික සංස්කෘතිය' බුදු දහමේ ව්‍යාප්තියට උපකාරී වූයේ කෙසේද?",
+        options: [
+          "ජනාකීර්ණ නගර හා වෙළඳ මාර්ග හරහා ධර්මය වේගයෙන් පැතිරීමට හැකි වීමෙන්",
+          "නගරවල ජනයා ධර්මයට ඇහුම්කන් නොදීමෙන්",
+          "නගර පාලකයන් ධර්මය තහනම් කිරීමෙන්",
+          "නගරවල වෙළඳාම නතර වීමෙන්"
+        ],
+        correctIndex: 0,
+        hint: "සැවත්, රජගහ, විශාලා, කෞසාම්බි වැනි නගර ධර්ම ප්‍රචාරයේ ප්‍රධාන මධ්‍යස්ථාන විය.",
+        rationale: "නගර හා වෙළඳ මාර්ග ඔස්සේ විවිධ ප්‍රදේශවල ජනතාව සමඟ සම්බන්ධ වීමට හැකි වීම බුදු දහමේ ඉගැන්වීම් පුළුල්ව ව්‍යාප්ත වීමට හේතු විය."
+      },
+      {
+        id: 82,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ 'ප්‍රාකෘත' භාෂා භාවිතයේ වැදගත්කමක් වන්නේ කුමක්ද?",
+        options: [
+          "සංස්කෘතයට වඩා සාමාන්‍ය ජනතාවට පහසුවෙන් තේරුම් ගත හැකි ජන භාෂාවක් වීම",
+          "රජවරුන්ට පමණක් තේරුම් ගත හැකි වීම",
+          "ලිවීමට නොහැකි වීම",
+          "යාග සඳහා පමණක් භාවිත වීම"
+        ],
+        correctIndex: 0,
+        hint: "සාමාන්‍ය ජනතාවගේ භාෂාවෙන් ධර්මය දේශනා කිරීම සන්නිවේදනය පහසු කළේය.",
+        rationale: "ප්‍රාකෘත භාෂා (සහ ඒ ආශ්‍රිත ජන වහරවල්) සාමාන්‍ය ජනතාවට වඩාත් සමීප හා පහසුවෙන් වටහා ගත හැකි වූ බැවින් අදහස් බෙදාහදා ගැනීමට පහසු විය."
+      },
+      {
+        id: 83,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ සිට බුද්ධ කාලය දක්වා 'වේද' සම්ප්‍රදාය පිළිබඳව සිදු වූ සංවර්ධන අනුපිළිවෙළ වන්නේ කුමක්ද?",
+        options: [
+          "වේද සංහිතා -> බ්‍රාහ්මණ ග්‍රන්ථ -> ආරණ්‍යක -> උපනිෂද්",
+          "උපනිෂද් -> ආරණ්‍යක -> බ්‍රාහ්මණ ග්‍රන්ථ -> වේද සංහිතා",
+          "බ්‍රාහ්මණ ග්‍රන්ථ -> වේද සංහිතා -> උපනිෂද් -> ආරණ්‍යක",
+          "ආරණ්‍යක -> වේද සංහිතා -> බ්‍රාහ්මණ ග්‍රන්ථ -> උපනිෂද්"
+        ],
+        correctIndex: 0,
+        hint: "මුල් සංහිතාවලින් ආරම්භ වී පිළිවෙළින් ආරණ්‍යක හා උපනිෂද් දක්වා විකාශනය විය.",
+        rationale: "වෛදික සාහිත්‍යයේ ඓතිහාසික වර්ධන අනුපිළිවෙළ වන්නේ වේද සංහිතා, බ්‍රාහ්මණ ග්‍රන්ථ, ආරණ්‍යක සහ අවසාන දාර්ශනික අදියර වන උපනිෂද් යන්නයි."
+      },
+      {
+        id: 84,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ දේශපාලනික පසුබිමේදී 'මහාජනපද' අතර පැවති තරඟකාරීත්වයේ ප්‍රතිඵලයක් වූයේ කුමක්ද?",
+        options: [
+          "කුඩා රාජ්‍ය හා ගණ සමූහාණ්ඩු බලවත් රාජ්‍යවලට ඈඳා ගැනීම හෝ බල තුලනය වෙනස් වීම",
+          "සියලු රාජ්‍ය ස්වාධීනව සදාකාලිකව පැවතීම",
+          "රාජ්‍ය පාලනය අහෝසි වීම",
+          "යුද්ධ සම්පූර්ණයෙන් නතර වීම"
+        ],
+        correctIndex: 0,
+        hint: "මගධ, කෝසල, අවන්ති වැනි බලවත් රාජ්‍ය අතර ආධිපත්‍ය තරඟයක් පැවතුණි.",
+        rationale: "මහාජනපද අතර පැවති දේශපාලනික තරඟකාරීත්වය හේතුවෙන් කුඩා ජනපද බලවත් රාජ්‍යවලට ඈඳා ගැනීම සහ මගධය වැනි බලවතුන් ඉස්මතු වීම සිදු විය."
+      },
+      {
+        id: 85,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ ආගමික හරයන් හා සසඳන විට බුදුරජාණන් වහන්සේගේ ධර්මයේ 'කර්මය' පිළිබඳ විග්‍රහයේ විශේෂත්වය කුමක්ද?",
+        options: [
+          "කර්මය යනු 'චේතනාව' (චේතනාහං භික්ඛවේ කම්මං වදාමි) ලෙස නිර්වචනය කිරීම",
+          "කර්මය යනු බාහිර දෙවියෙකුගේ තෑග්ගක් ලෙස සැලකීම",
+          "කර්මය කිසිසේත් වෙනස් කළ නොහැකි දෙයක් ලෙස පැවසීම",
+          "කර්මය යනු සත්ත්ව ඝාතනය ලෙස සැලකීම"
+        ],
+        correctIndex: 0,
+        hint: "මනෝමය චේතනාව කර්මයේ හරය ලෙස බුදු දහම පෙන්වා දෙයි.",
+        rationale: "බුදුරජාණන් වහන්සේ කර්මය බාහිර චාරිත්‍රයකට හෝ අන්ධ විශ්වාසයකට වඩා මානසික 'චේතනාව' (සිතා මතා කරන ක්‍රියාව) මූලික කරගත් සදාචාරාත්මක ක්‍රියාවලියක් ලෙස නිර්වචනය කළ සේක."
+      },
+      {
+        id: 86,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ සමාජ පසුබිමේදී 'නගර' බිහි වීමට හේතු වූ ප්‍රධාන සාධකයක් වන්නේ කුමක්ද?",
+        options: [
+          "කෘෂි අතිරික්තය, ශිල්පීය නිෂ්පාදන හා වෙළඳ මධ්‍යස්ථාන වර්ධනය වීම",
+          "කෘෂිකර්මය විනාශ වීම",
+          "වනාන්තර කපා දැමීම පමණක්",
+          "යුද්ධ නොතිබීම පමණක්"
+        ],
+        correctIndex: 0,
+        hint: "වෙළඳ හුවමාරුව, ශිල්පීය කර්මාන්ත හා පරිපාලන මධ්‍යස්ථාන නගර ගොඩනැඟීමට දායක විය.",
+        rationale: "කෘෂිකාර්මික අතිරික්තය, විශේෂිත ශිල්පීය නිෂ්පාදන සහ වෙළඳ හා පරිපාලන මධ්‍යස්ථාන ඒකරාශී වීමෙන් නාගරික ජනාවාස වර්ධනය විය."
+      },
+      {
+        id: 87,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "බුද්ධ කාලීන භාරතයේ පැවති ආගමික ගුරුකුල අතර 'ජෛන ධර්මය' සුවිශේෂී වන්නේ කුමන ලක්ෂණයකින්ද?",
+        options: [
+          "ප්‍රාණඝාතයෙන් වැළකීමේ දැඩි අවිහිංසාව හා තපස් පිළිවෙත් අවධාරණය කිරීමෙන්",
+          "සත්ත්ව යාග අනිවාර්ය කිරීමෙන්",
+          "මුදල් රැස් කිරීම උතුම් ලෙස සැලකීමෙන්",
+          "සමාජ සබඳතා තහනම් කිරීමෙන්"
+        ],
+        correctIndex: 0,
+        hint: "අවිහිංසාව සහ දැඩි සංවර/තපස් පිළිවෙත් ජෛන සම්ප්‍රදායේ කැපී පෙනෙන ලක්ෂණ වේ.",
+        rationale: "ජෛන ධර්මය සියලු ජීවීන් කෙරෙහි දැඩි අවිහිංසාව (අහිංසා) සහ කර්ම බන්ධන මිදීම සඳහා තපස් පිළිවෙත් විශේෂයෙන් අවධාරණය කළේය."
+      },
+      {
+        id: 88,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ 'කුල' ක්‍රමය හා 'වර්ණ' ක්‍රමය අතර ඇති සම්බන්ධතාව වඩාත් නිවැරදිව විස්තර කරන්නේ කුමක්ද?",
+        options: [
+          "වර්ණ හතර පුළුල් න්‍යායික වර්ගීකරණයක් වූ අතර කුල ප්‍රායෝගික සමාජ/වෘත්තීය කණ්ඩායම් ලෙස ක්‍රියාත්මක විය",
+          "වර්ණ හා කුල සම්පූර්ණයෙන් එකම අර්ථයක් ඇති පද විය",
+          "කුල ක්‍රමය බුදු සමයෙන් පසුව පමණක් ඇති විය",
+          "වර්ණ ක්‍රමය කාන්තාවන්ට පමණක් විය"
+        ],
+        correctIndex: 0,
+        hint: "වර්ණ (බ්‍රාහ්මණ, ක්ෂත්‍රිය, වෛශ්‍ය, ශුද්‍ර) පුළුල් න්‍යායික රාමුවක් වන අතර කුල/ජාති ප්‍රායෝගික සමාජ කණ්ඩායම් වේ.",
+        rationale: "වර්ණ ක්‍රමය න්‍යායික සමාජ ධුරාවලියක් ලෙස පැවති අතර, කුල (ජාති) එදිනෙදා සමාජයේ වෘත්තීය, විවාහ හා ප්‍රජා කණ්ඩායම් ලෙස ක්‍රියාත්මක විය."
+      },
+      {
+        id: 89,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ දේශපාලනික ස්ථාවරත්වය හා ආර්ථික දියුණුව අතර පැවති සම්බන්ධය වන්නේ කුමක්ද?",
+        options: [
+          "ආරක්ෂාව හා පරිපාලන පහසුකම් වෙළඳාම හා කෘෂිකර්මය වර්ධනයට ඉවහල් වීම",
+          "රජවරුන් වෙළඳුන්ගේ භාණ්ඩ කොල්ලකෑම",
+          "ආර්ථිකය හා දේශපාලනය අතර කිසිදු සම්බන්ධයක් නොතිබීම",
+          "වෙළඳාම රාජ්‍ය නීතියෙන් තහනම් කිරීම"
+        ],
+        correctIndex: 0,
+        hint: "ආරක්ෂිත මාර්ග හා ස්ථාවර පාලනය ආර්ථික කටයුතුවලට සහය වේ.",
+        rationale: "මාර්ග ආරක්ෂාව, පරිපාලන ස්ථාවරත්වය හා නගර පාලනය කෘෂිකර්මයට මෙන්ම වෙළඳාමේ ආරක්ෂිත වර්ධනයට ද උපකාරී විය."
+      },
+      {
+        id: 90,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුදුරජාණන් වහන්සේගේ ධර්මය තුළ 'සමාජ සාධාරණත්වය' පිළිබඳ ඉගැන්වීමේ ප්‍රධාන ලක්ෂණයක් වන්නේ කුමක්ද?",
+        options: [
+          "මිනිසාගේ වටිනාකම කුලයෙන් හෝ ධනයෙන් නොව සදාචාරාත්මක ගුණයෙන් මැනීම",
+          "ධනවතුන්ට පමණක් නිවන් මඟ විවෘත වීම",
+          "පහත් කුලවල අය සදාකාලිකව පහත් යැයි සැලකීම",
+          "සමාජ නීති අවශ්‍ය නොවීම"
+        ],
+        correctIndex: 0,
+        hint: "සදාචාරය, කරුණාව හා ප්‍රඥාව මිනිස් වටිනාකමේ මිණුම් දණ්ඩ ලෙස බුදු දහම සලකයි.",
+        rationale: "බුදු දහම මිනිසාගේ උසස් බව උපත් කුලයෙන් හෝ ධන බලයෙන් නොව, සීලය, සදාචාරය හා ධර්මාවබෝධය මත මැනිය යුතු බව අවධාරණය කරයි."
+      },
+      {
+        id: 91,
+        category: "VEDIC_UPANISHAD",
+        categoryLabel: "වෛදික හා උපනිෂද් සම්ප්‍රදාය",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ 'උපනිෂද්' චින්තනයේ එක් වැදගත් ලක්ෂණයක් වන්නේ කුමක්ද?",
+        options: [
+          "බාහිර යාග චාරිත්‍රවලට වඩා ඥානය හා ආත්මාවබෝධය සෙවීම",
+          "සත්ත්ව ඝාතන වැඩි කිරීම",
+          "ගෘහ ජීවිතය සම්පූර්ණයෙන් හෙළා දැකීම",
+          "ගණිතය ඉගැන්වීම"
+        ],
+        correctIndex: 0,
+        hint: "යාග පූජාවලින් ඔබ්බට ගිය දාර්ශනික ඥාන ගවේෂණයක් උපනිෂද්වල දක්නට ලැබේ.",
+        rationale: "උපනිෂද් චින්තනය බාහිර යාග චාරිත්‍රවල සීමිත බව පෙන්වා දෙමින් අභ්‍යන්තර ඥානය හා පරම සත්‍යය අවබෝධ කර ගැනීමට යොමු විය."
+      },
+      {
+        id: 92,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ 'කුරු' සහ 'පංචාල' යන ජනපද ප්‍රධාන වශයෙන් සම්බන්ධ වන්නේ කුමන කලාපයකටද?",
+        options: [
+          "උතුරු/මධ්‍ය භාරතයේ ගංඟා-යමුනා තැනිතලා ආශ්‍රිත ප්‍රදේශවලට",
+          "ශ්‍රී ලංකාවේ උතුරු පළාතට",
+          "බුරුමයට",
+          "දකුණු අප්‍රිකාවට"
+        ],
+        correctIndex: 0,
+        hint: "උතුරු/මධ්‍ය භාරතයේ ගංඟා-යමුනා ද්‍රෝණිය ආශ්‍රිත පුරාණ ජනපද දෙකකි.",
+        rationale: "කුරු සහ පංචාල ජනපද උතුරු හා මධ්‍ය භාරතයේ ගංඟා-යමුනා තැනිතලා ප්‍රදේශ ආශ්‍රිතව පිහිටි ඓතිහාසික ජනපද වේ."
+      },
+      {
+        id: 93,
+        category: "SHRAMANA",
+        categoryLabel: "ශ්‍රමණ ගුරුකුල හා ෂඩ් ශාස්තෘවරු",
+        question: "බුද්ධ කාලීන භාරතයේ ආගමික වාතාවරණයේදී 'ශ්‍රමණ' යන පදයේ මූලික අර්ථය වූයේ කුමක්ද?",
+        options: [
+          "කෙලෙස් සංසිඳුවීම හෝ සත්‍යය සෙවීම සඳහා වෙහෙසෙන්නා / උත්සාහ කරන්නා",
+          "රජුගේ සේනාධිපතියා",
+          "ගවයන් බලා ගන්නා තැනැත්තා",
+          "මුදල් අච්චු ගසන්නා"
+        ],
+        correctIndex: 0,
+        hint: "'ශ්‍රම්' යන ධාතුවෙන් වෙහෙසීම හෝ උත්සාහ කිරීම යන අර්ථය ගෙන දෙයි.",
+        rationale: "'ශ්‍රමණ' යන පදය මූලිකව සත්‍යය සොයා ගැනීම හෝ ආධ්‍යාත්මික හික්මීම සඳහා වෙහෙසෙන්නා/උත්සාහ දරන්නා යන අර්ථයෙන් භාවිත විය."
+      },
+      {
+        id: 94,
+        category: "CASTE_SOCIAL",
+        categoryLabel: "කුල ක්‍රමය (වර්ණ, ආශ්‍රම, ජාති) හා සමාජය",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ 'ආශ්‍රම ධර්ම' ක්‍රමය මගින් අපේක්ෂා කළ එක් ප්‍රධාන අරමුණක් වූයේ කුමක්ද?",
+        options: [
+          "පුද්ගල ජීවිතය වයස හා අවධි අනුව සමාජ හා ආධ්‍යාත්මික වගකීම්වලට පිළිවෙළකින් යොමු කිරීම",
+          "සියලු දෙනා කුඩා කලම වනගත කිරීම",
+          "විවාහ වීම සම්පූර්ණයෙන් තහනම් කිරීම",
+          "රජුට බදු ගෙවීම නැවැත්වීම"
+        ],
+        correctIndex: 0,
+        hint: "ජීවිතයේ විවිධ අවධිවලදී අධ්‍යාපනය, පවුල, වනවාසය හා සන්‍යාසය පිළිවෙළකින් සැකසීම මෙහි අරමුණ විය.",
+        rationale: "ආශ්‍රම ධර්ම ක්‍රමය මගින් මිනිස් ජීවිතය අදියර හතරකට බෙදා, එක් එක් වයස් අවධියට ගැළපෙන සමාජ, පවුල් හා ආධ්‍යාත්මික වගකීම් ඉටු කිරීමට සැලසුම් කෙරිණි."
+      },
+      {
+        id: 95,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ පැවති 'අස්සක' ජනපදය පිහිටි ප්‍රදේශය ලෙස සැලකෙන්නේ කුමන ප්‍රදේශයද?",
+        options: [
+          "දක්ෂිණ භාරතයේ ගෝදාවරී ගංඟා ආශ්‍රිත ප්‍රදේශය",
+          "හිමාලය කඳු පාමුල",
+          "ගංඟා ගංඟාවේ මුවදොර",
+          "තාර් කාන්තාරය මැද"
+        ],
+        correctIndex: 0,
+        hint: "සොළොස් මහා ජනපද අතරින් දකුණු දෙසට වන්නට පිහිටි ජනපදය මෙයයි.",
+        rationale: "අස්සක (අශ්මක) ජනපදය දක්ෂිණ භාරතයේ ගෝදාවරී ගංඟා ආශ්‍රිත ප්‍රදේශයේ පිහිටි මහා ජනපදයකි."
+      },
+      {
+        id: 96,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුදුරජාණන් වහන්සේගේ ධර්මය මගින් 'කුල හීන' යැයි සලකන ලද පිරිස්වලට ලැබුණු සමාජ ගෞරවයට නිදසුනක් වන්නේ කුමක්ද?",
+        options: [
+          "පහත් කුලවල උපන් අය පවා ධර්මාවබෝධයෙන් හා සීලයෙන් උසස් තත්ත්වයට පත් වීම",
+          "ඔවුන්ට නව කුල නාම ලබා දීම",
+          "ඔවුන්ට යුද්ධ සේනා භාර දීම",
+          "ඔවුන්ට රාජ්‍ය බදු අය කිරීමට බලය දීම"
+        ],
+        correctIndex: 0,
+        hint: "සුනීත, සෝපාක වැනි චරිතවල ආධ්‍යාත්මික උසස්වීම සිහිපත් කරන්න.",
+        rationale: "සමාජයෙන් පහත් යැයි සැලකුණු පිරිස්වලට පවා සංඝ සමාජයට එක්ව සීලය, සමාධිය හා ප්‍රඥාව වර්ධනය කරගෙන උසස් ගෞරවනීය තත්ත්වයට පත් වීමට බුදු දහම අවස්ථාව සැලසීය."
+      },
+      {
+        id: 97,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "ප්‍රාග් බෞද්ධ සමාජයේ සිට බුද්ධ කාලය දක්වා 'යාග' ක්‍රමය පිළිබඳව සිදු වූ විවේචනයක හරය වන්නේ කුමක්ද?",
+        options: [
+          "සතුන් මැරීමෙන් හෝ ධනය වැය කිරීමෙන් පමණක් ආධ්‍යාත්මික පිරිසිදුකම නොලැබෙන බව",
+          "යාග සඳහා වැඩි සතුන් මැරිය යුතු බව",
+          "යාග වටිනා භාණ්ඩවලින් කළ යුතු බව",
+          "යාග බ්‍රාහ්මණයන් නොමැතිව කළ යුතු බව"
+        ],
+        correctIndex: 0,
+        hint: "කූටදන්ත සූත්‍රය වැනි ඉගැන්වීම්වල අවිහිංසාවාදී හා සදාචාරාත්මක යාග අදහස සිහි කරන්න.",
+        rationale: "සත්ත්ව ඝාතන හෝ බාහිර ධන පූජා මගින් පමණක් සැබෑ ආධ්‍යාත්මික දියුණුවක් හෝ පිරිසිදුකමක් නොලැබෙන බව ශ්‍රමණ හා බෞද්ධ චින්තනය පෙන්වා දුන්නේය."
+      },
+      {
+        id: 98,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "බුද්ධ කාලීන භාරතයේ ආර්ථික පසුබිමේදී 'කෘෂිකර්මය' සහ 'ගව පාලනය' අතර පැවති සම්බන්ධතාව කුමක්ද?",
+        options: [
+          "සීසෑම, ප්‍රවාහනය හා කෘෂි නිෂ්පාදන සඳහා ගවයන් අත්‍යවශ්‍ය සම්පතක් වීම",
+          "ගවයන්ගෙන් කෘෂිකර්මයට බාධා වීම",
+          "ගවයන් සිටියේ වනාන්තරවල පමණක් වීම",
+          "කෘෂිකර්මයට ගවයන් අවශ්‍ය නොවීම"
+        ],
+        correctIndex: 0,
+        hint: "නඟුල් ඇදීම, භාණ්ඩ ප්‍රවාහනය හා කිරි/පොහොර සැපයීම ගවයන්ගෙන් සිදු විය.",
+        rationale: "ගොවිබිම් සීසෑම, භාණ්ඩ ප්‍රවාහනය සහ කෘෂිකාර්මික ඵලදායිතාව සඳහා ගව සම්පත අත්‍යවශ්‍ය ආර්ථික සාධකයක් විය."
+      },
+      {
+        id: 99,
+        category: "POLITICAL",
+        categoryLabel: "සොළොස් මහා ජනපද හා ගණ සමූහාණ්ඩු",
+        question: "බුද්ධ කාලීන භාරතයේ දේශපාලනික ස්ථාවරත්වය තුළ 'ගණ සමූහාණ්ඩු' වල පැවති සභා ක්‍රමයෙන් බෞද්ධ සංඝ සංවිධානයට ලැබුණු ආභාසය කුමක්ද?",
+        options: [
+          "සාමූහික තීරණ ගැනීම, විනය ක්‍රියා පිළිවෙළ හා සාකච්ඡා මගින් ගැටලු විසඳීම",
+          "ඒකාධිපති පාලනයක් ඇති කිරීම",
+          "සංඝ රැස්වීම් නොපැවැත්වීම",
+          "නීති රීති නොමැති වීම"
+        ],
+        correctIndex: 0,
+        hint: "සංඝ සභා රැස්වීම්, යෝජනා සම්මත කිරීම් හා සාමූහික එකඟතාව සිහිපත් කරන්න.",
+        rationale: "ගණ සමූහාණ්ඩුවල පැවති සාමූහික සභා ක්‍රමය, සාකච්ඡා හා විනය ක්‍රියා පටිපාටි බෞද්ධ සංඝ සංවිධානයේ ප්‍රජාතන්ත්‍රවාදී හා සාමූහික ස්වභාවයට ආභාසයක් විය."
+      },
+      {
+        id: 100,
+        category: "ECONOMIC_BUDDHISM",
+        categoryLabel: "ආර්ථික පසුබිම හා බෞද්ධ ප්‍රතිචාර",
+        question: "අ.පො.ස. උසස් පෙළ බෞද්ධ ශිෂ්ටාචාරය පළමු පාඩමේ සමස්ත අරමුණ වඩාත් හොඳින් සාරාංශ කරන්නේ කුමන ප්‍රකාශයෙන්ද?",
+        options: [
+          "බුදු දහම බිහි වූ භාරතීය ආගමික, සමාජීය, දේශපාලනික හා ආර්ථික පසුබිම අවබෝධ කර ගැනීම",
+          "නූතන තාක්ෂණික දියුණුව පමණක් හැදෑරීම",
+          "ශ්‍රී ලංකාවේ නූතන නීති පද්ධතිය හැදෑරීම",
+          "ලෝක සිතියම් ඇඳීම පමණක්"
+        ],
+        correctIndex: 0,
+        hint: "ප්‍රාග් බෞද්ධ හා බුද්ධ කාලීන භාරතයේ සිව් වැදෑරුම් පසුබිම මෙම පාඩමේ හරයයි.",
+        rationale: "පළමු පාඩමේ මූලික අරමුණ වන්නේ බුදු දහම පහළ වූ සමයේ භාරතීය ආගමික, සමාජීය, දේශපාලනික හා ආර්ථික පසුබිම පිළිබඳ පැහැදිලි අවබෝධයක් ලබා ගැනීමයි."
+      }
+    ];
+
+    // =========================================================================
+    // State Management
+    // =========================================================================
+    const STORAGE_KEY = "al_buddhist_civ_lesson1_mcq100_v1";
+
+    let state = {
+      answers: {}, // { [questionId]: selectedOptionIndex }
+      currentCategory: "ALL",
+      retryWrongOnly: false,
+      currentIndexInFiltered: 0,
+      globalHintsEnabled: true,
+      currentHintVisible: false,
+      timerEnabled: true,
+      elapsedSeconds: 0
+    };
+
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.answers = parsed.answers || {};
+            state.currentCategory = parsed.currentCategory || "ALL";
+            state.retryWrongOnly = Boolean(parsed.retryWrongOnly);
+            state.currentIndexInFiltered = Number(parsed.currentIndexInFiltered) || 0;
+            state.globalHintsEnabled = parsed.globalHintsEnabled !== undefined ? Boolean(parsed.globalHintsEnabled) : true;
+            state.timerEnabled = parsed.timerEnabled !== undefined ? Boolean(parsed.timerEnabled) : true;
+            state.elapsedSeconds = Number(parsed.elapsedSeconds) || 0;
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load saved state:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          currentCategory: state.currentCategory,
+          retryWrongOnly: state.retryWrongOnly,
+          currentIndexInFiltered: state.currentIndexInFiltered,
+          globalHintsEnabled: state.globalHintsEnabled,
+          timerEnabled: state.timerEnabled,
+          elapsedSeconds: state.elapsedSeconds
+        }));
+      } catch (err) {
+        console.warn("Could not save state:", err);
+      }
+    }
+
+    // =========================================================================
+    // Filtering & Question Retrieval
+    // =========================================================================
+    function getFilteredQuestions() {
+      let list = QUESTIONS_DATA;
+
+      if (state.currentCategory && state.currentCategory !== "ALL") {
+        list = list.filter(q => q.category === state.currentCategory);
+      }
+
+      if (state.retryWrongOnly) {
+        list = list.filter(q => {
+          const ans = state.answers[q.id];
+          return ans !== undefined && ans !== q.correctIndex;
+        });
+      }
+
+      return list;
+    }
+
+    function getWrongQuestionIds() {
+      return QUESTIONS_DATA
+        .filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctIndex)
+        .map(q => q.id);
+    }
+
+    // =========================================================================
+    // Timer Logic
+    // =========================================================================
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const badge = document.getElementById("timer-badge");
+      const label = document.getElementById("timer-status-label");
+      const text = document.getElementById("timer-text");
+
+      text.textContent = formatTime(state.elapsedSeconds);
+      if (state.timerEnabled) {
+        badge.classList.remove("hidden");
+        badge.classList.add("inline-flex");
+        label.textContent = "ක්‍රියාත්මකයි";
+      } else {
+        badge.classList.add("hidden");
+        badge.classList.remove("inline-flex");
+        label.textContent = "නවතා ඇත";
+      }
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.timerEnabled) {
+          state.elapsedSeconds += 1;
+          document.getElementById("timer-text").textContent = formatTime(state.elapsedSeconds);
+          if (state.elapsedSeconds % 10 === 0) {
+            saveState();
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleTimerMode() {
+      state.timerEnabled = !state.timerEnabled;
+      updateTimerUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // Hints Logic
+    // =========================================================================
+    function toggleGlobalHints() {
+      state.globalHintsEnabled = !state.globalHintsEnabled;
+      state.currentHintVisible = state.globalHintsEnabled;
+      updateHintButtonsAndBox();
+      saveState();
+    }
+
+    function toggleCurrentQuestionHint() {
+      state.currentHintVisible = !state.currentHintVisible;
+      updateHintButtonsAndBox();
+    }
+
+    function updateHintButtonsAndBox() {
+      const filtered = getFilteredQuestions();
+      const q = filtered[state.currentIndexInFiltered];
+      const statusLabel = document.getElementById("hints-status-label");
+      const hintBox = document.getElementById("hint-box");
+      const hintText = document.getElementById("hint-text");
+      const singleBtn = document.getElementById("single-hint-btn");
+
+      statusLabel.textContent = state.globalHintsEnabled ? "සක්‍රීයයි" : "අක්‍රීයයි";
+
+      if (!q) {
+        hintBox.classList.add("hidden");
+        return;
+      }
+
+      hintText.textContent = q.hint;
+
+      if (state.currentHintVisible) {
+        hintBox.classList.remove("hidden");
+        singleBtn.textContent = "💡 ඉඟිය සඟවන්න";
+      } else {
+        hintBox.classList.add("hidden");
+        singleBtn.textContent = "💡 ඉඟිය බලන්න";
+      }
+    }
+
+    // =========================================================================
+    // Rendering Functions
+    // =========================================================================
+    function renderAll() {
+      const filtered = getFilteredQuestions();
+      if (state.currentIndexInFiltered >= filtered.length) {
+        state.currentIndexInFiltered = 0;
+      }
+      if (state.currentIndexInFiltered < 0) {
+        state.currentIndexInFiltered = 0;
+      }
+
+      renderStatsAndProgress(filtered);
+      renderPalette(filtered);
+      renderActiveQuestion(filtered);
+      updateTimerUI();
+      saveState();
+    }
+
+    function renderStatsAndProgress(filtered) {
+      const totalAll = QUESTIONS_DATA.length;
+      const answeredIds = Object.keys(state.answers).map(Number);
+      const answeredCount = answeredIds.length;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      for (const q of QUESTIONS_DATA) {
+        const chosen = state.answers[q.id];
+        if (chosen !== undefined) {
+          if (chosen === q.correctIndex) {
+            correctCount += 1;
+          } else {
+            wrongCount += 1;
+          }
+        }
+      }
+
+      const pct = totalAll > 0 ? Math.round((answeredCount / totalAll) * 100) : 0;
+
+      document.getElementById("score-display").textContent = `${correctCount} / ${answeredCount}`;
+      document.getElementById("correct-display").textContent = String(correctCount);
+      document.getElementById("wrong-display").textContent = String(wrongCount);
+      document.getElementById("wrong-count-pill").textContent = String(wrongCount);
+
+      document.getElementById("progress-label").textContent =
+        `පිළිතුරු සැපයූ ප්‍රශ්න: ${answeredCount} / ${totalAll} (${pct}%)`;
+      document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+
+      const selectEl = document.getElementById("category-select");
+      const categoryText = selectEl.options[selectEl.selectedIndex]?.text || "සියලුම ප්‍රශ්න";
+      const badgeEl = document.getElementById("active-filter-badge");
+      const showAllBtn = document.getElementById("show-all-btn");
+
+      if (state.retryWrongOnly) {
+        badgeEl.textContent = `වැරදුණු ප්‍රශ්න (${filtered.length})`;
+        showAllBtn.classList.remove("hidden");
+      } else if (state.currentCategory !== "ALL") {
+        badgeEl.textContent = `${categoryText} (${filtered.length})`;
+        showAllBtn.classList.remove("hidden");
+      } else {
+        badgeEl.textContent = "සියලුම ප්‍රශ්න (100)";
+        showAllBtn.classList.add("hidden");
+      }
+
+      document.getElementById("retry-wrong-btn").disabled = wrongCount === 0 && !state.retryWrongOnly;
+      document.getElementById("palette-count-label").textContent = `ප්‍රශ්න ${filtered.length}`;
+    }
+
+    function renderPalette(filtered) {
+      const paletteEl = document.getElementById("question-palette");
+      paletteEl.innerHTML = "";
+
+      filtered.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(q.id);
+        btn.title = `ප්‍රශ්නය #${q.id}`;
+
+        const chosen = state.answers[q.id];
+        const isCurrent = idx === state.currentIndexInFiltered;
+
+        let classes = "h-9 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center ";
+
+        if (chosen === undefined) {
+          classes += "bg-[#FAF4E8] hover:bg-amber-100 text-[#4A1510] border-amber-900/20 ";
+        } else if (chosen === q.correctIndex) {
+          classes += "bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700 ";
+        } else {
+          classes += "bg-rose-600 hover:bg-rose-700 text-white border-rose-700 ";
+        }
+
+        if (isCurrent) {
+          classes += "ring-2 ring-amber-500 ring-offset-1 scale-105 ";
+        }
+
+        btn.className = classes;
+        btn.onclick = () => {
+          state.currentIndexInFiltered = idx;
+          state.currentHintVisible = state.globalHintsEnabled;
+          renderAll();
+        };
+
+        paletteEl.appendChild(btn);
+      });
+    }
+
+    function renderActiveQuestion(filtered) {
+      const emptyBox = document.getElementById("empty-state-box");
+      const contentBox = document.getElementById("question-card-content");
+
+      if (!filtered.length) {
+        emptyBox.classList.remove("hidden");
+        contentBox.classList.add("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      contentBox.classList.remove("hidden");
+
+      const q = filtered[state.currentIndexInFiltered];
+      const chosenIndex = state.answers[q.id];
+      const hasAnswered = chosenIndex !== undefined;
+
+      document.getElementById("q-number-badge").textContent =
+        `ප්‍රශ්නය #${q.id} (${state.currentIndexInFiltered + 1}/${filtered.length})`;
+      document.getElementById("q-category-badge").textContent = q.categoryLabel;
+      document.getElementById("q-stem").textContent = q.question;
+
+      // Render Options
+      const optionsContainer = document.getElementById("options-list");
+      optionsContainer.innerHTML = "";
+
+      const optionLabels = ["(1)", "(2)", "(3)", "(4)"];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        let cardStyle =
+          "option-card w-full text-left p-4 rounded-2xl border flex items-start gap-3.5 cursor-pointer ";
+
+        let badgeStyle =
+          "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ";
+
+        if (!hasAnswered) {
+          cardStyle += "bg-[#FFFDF8] hover:bg-[#FAF4E8] border-amber-900/20 text-[#1F2937]";
+          badgeStyle += "bg-amber-100 text-[#7C2D12]";
+        } else {
+          if (optIdx === q.correctIndex) {
+            cardStyle += "bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500";
+            badgeStyle += "bg-emerald-600 text-white";
+          } else if (optIdx === chosenIndex && chosenIndex !== q.correctIndex) {
+            cardStyle += "bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500";
+            badgeStyle += "bg-rose-600 text-white";
+          } else {
+            cardStyle += "bg-gray-50/80 border-gray-200 text-gray-500 opacity-80";
+            badgeStyle += "bg-gray-200 text-gray-600";
+          }
+        }
+
+        btn.className = cardStyle;
+        btn.onclick = () => selectOption(q.id, optIdx);
+
+        const badge = document.createElement("span");
+        badge.className = badgeStyle;
+        badge.textContent = optionLabels[optIdx] || String(optIdx + 1);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "text-sm sm:text-base font-medium leading-relaxed flex-1";
+        textSpan.textContent = optText;
+
+        const statusTag = document.createElement("span");
+        statusTag.className = "text-xs font-bold shrink-0 mt-1";
+        if (hasAnswered) {
+          if (optIdx === q.correctIndex) {
+            statusTag.className += " text-emerald-700";
+            statusTag.textContent = "✓ නිවැරදි";
+          } else if (optIdx === chosenIndex) {
+            statusTag.className += " text-rose-700";
+            statusTag.textContent = "✕ ඔබගේ තේරීම";
+          }
+        }
+
+        btn.appendChild(badge);
+        btn.appendChild(textSpan);
+        if (statusTag.textContent) btn.appendChild(statusTag);
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Instant Feedback & Rationale Box
+      const feedbackBox = document.getElementById("feedback-box");
+      const feedbackIcon = document.getElementById("feedback-icon");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const feedbackRationale = document.getElementById("feedback-rationale");
+
+      if (hasAnswered) {
+        const isCorrect = chosenIndex === q.correctIndex;
+        feedbackBox.classList.remove("hidden");
+
+        if (isCorrect) {
+          feedbackBox.className =
+            "rounded-2xl border border-emerald-300 bg-emerald-50/90 p-4 sm:p-5 mb-6 animate-fade-in";
+          feedbackIcon.className =
+            "w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-base shrink-0 mt-0.5";
+          feedbackIcon.textContent = "✓";
+          feedbackTitle.className = "font-bold text-base text-emerald-900 mb-1";
+          feedbackTitle.textContent = "නිවැරදි පිළිතුරයි! (හේතු දැක්වීම)";
+        } else {
+          feedbackBox.className =
+            "rounded-2xl border border-rose-300 bg-rose-50/90 p-4 sm:p-5 mb-6 animate-fade-in";
+          feedbackIcon.className =
+            "w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center font-bold text-base shrink-0 mt-0.5";
+          feedbackIcon.textContent = "!";
+          feedbackTitle.className = "font-bold text-base text-rose-900 mb-1";
+          feedbackTitle.textContent =
+            `වැරදි පිළිතුරකි • නිවැරදි පිළිතුර: ${optionLabels[q.correctIndex]} ${q.options[q.correctIndex]}`;
+        }
+
+        feedbackRationale.textContent = q.rationale;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      // Hint Box
+      updateHintButtonsAndBox();
+
+      // Prev/Next buttons
+      document.getElementById("prev-q-btn").disabled = state.currentIndexInFiltered <= 0;
+      document.getElementById("next-q-btn").disabled = state.currentIndexInFiltered >= filtered.length - 1;
+    }
+
+    // =========================================================================
+    // User Interactions
+    // =========================================================================
+    function selectOption(questionId, optionIndex) {
+      state.answers[questionId] = optionIndex;
+      renderAll();
+    }
+
+    function clearCurrentAnswer() {
+      const filtered = getFilteredQuestions();
+      const q = filtered[state.currentIndexInFiltered];
+      if (!q) return;
+      delete state.answers[q.id];
+      renderAll();
+    }
+
+    function navigateQuestion(delta) {
+      const filtered = getFilteredQuestions();
+      const nextIdx = state.currentIndexInFiltered + delta;
+      if (nextIdx >= 0 && nextIdx < filtered.length) {
+        state.currentIndexInFiltered = nextIdx;
+        state.currentHintVisible = state.globalHintsEnabled;
+        renderAll();
+      }
+    }
+
+    function handleCategoryChange(categoryValue) {
+      state.currentCategory = categoryValue;
+      state.currentIndexInFiltered = 0;
+      state.currentHintVisible = state.globalHintsEnabled;
+      renderAll();
+    }
+
+    function startRetryWrongMode() {
+      const wrongIds = getWrongQuestionIds();
+      if (!wrongIds.length) {
+        state.retryWrongOnly = true;
+        state.currentIndexInFiltered = 0;
+        renderAll();
+        return;
+      }
+      state.retryWrongOnly = true;
+      state.currentIndexInFiltered = 0;
+      state.currentHintVisible = state.globalHintsEnabled;
+      renderAll();
+    }
+
+    function resetToAllQuestions() {
+      state.retryWrongOnly = false;
+      state.currentCategory = "ALL";
+      document.getElementById("category-select").value = "ALL";
+      state.currentIndexInFiltered = 0;
+      state.currentHintVisible = state.globalHintsEnabled;
+      renderAll();
+    }
+
+    // =========================================================================
+    // Modals (Summary & Reset)
+    // =========================================================================
+    function openSummaryModal() {
+      const totalAll = QUESTIONS_DATA.length;
+      const answeredCount = Object.keys(state.answers).length;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      for (const q of QUESTIONS_DATA) {
+        const chosen = state.answers[q.id];
+        if (chosen !== undefined) {
+          if (chosen === q.correctIndex) correctCount += 1;
+          else wrongCount += 1;
+        }
+      }
+
+      const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      document.getElementById("modal-total-q").textContent = String(totalAll);
+      document.getElementById("modal-answered-q").textContent = String(answeredCount);
+      document.getElementById("modal-correct-q").textContent = String(correctCount);
+      document.getElementById("modal-wrong-q").textContent = String(wrongCount);
+      document.getElementById("modal-accuracy-pct").textContent = `${pct}%`;
+
+      let msg = "ප්‍රශ්නවලට පිළිතුරු සපයා ඔබගේ සූදානම පරීක්ෂා කරන්න.";
+      if (answeredCount > 0) {
+        if (pct >= 85) {
+          msg = "ඉතා විශිෂ්ටයි! පළමු පාඩමේ ආගමික, සමාජික, දේශපාලනික හා ආර්ථික කරුණු පිළිබඳ ඔබගේ අවබෝධය ඉතා ඉහළ මට්ටමක පවතී.";
+        } else if (pct >= 60) {
+          msg = "හොඳ මට්ටමක සිටී! වැරදුණු ප්‍රශ්න නැවත පුහුණු වීමෙන් තවදුරටත් ලකුණු මට්ටම ඉහළ නංවා ගත හැකිය.";
+        } else {
+          msg = "පාඩම් සටහන් හා හේතු දැක්වීම් හොඳින් කියවා, 'වැරදුණු ප්‍රශ්න පමණි' මාදිලියෙන් නැවත පුහුණු වන්න.";
+        }
+      }
+
+      document.getElementById("modal-grade-message").textContent = msg;
+
+      const modal = document.getElementById("summary-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById("summary-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function confirmResetAll() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function executeResetAll() {
+      state.answers = {};
+      state.currentIndexInFiltered = 0;
+      state.retryWrongOnly = false;
+      state.currentCategory = "ALL";
+      state.elapsedSeconds = 0;
+      document.getElementById("category-select").value = "ALL";
+      closeResetModal();
+      renderAll();
+    }
+
+    // =========================================================================
+    // Initialization
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      document.getElementById("category-select").value = state.currentCategory || "ALL";
+      state.currentHintVisible = state.globalHintsEnabled;
+      renderAll();
+      startTimerLoop();
+    });
+  </script>
+</body>
+</html>
